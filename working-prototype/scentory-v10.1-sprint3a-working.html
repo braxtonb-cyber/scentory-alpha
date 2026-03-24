@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Scentory</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c080a;--bg2:#161117;--card:rgba(26,19,23,0.92);--glass:rgba(36,26,32,0.55);--input:rgba(46,34,40,0.6);--t1:#f2e8eb;--t2:#a8929c;--t3:#6e5c65;--a:#c9944a;--ag:rgba(201,148,74,0.22);--ar:#b5626e;--ap:#7a4872;--aa:#d4854a;--as:#6b8f71;--b:rgba(255,255,255,0.05);--bl:rgba(255,255,255,0.09);--sh:0 8px 32px rgba(0,0,0,0.5);--r:16px;--rs:10px;--rx:6px;--nh:72px;--tr:0.3s cubic-bezier(0.4,0,0.2,1);--fd:'Playfair Display',Georgia,serif;--fb:'DM Sans',system-ui,sans-serif;--blur:blur(20px)}
+[data-theme="light"]{--bg:#f7f2ee;--bg2:#ede7e2;--card:rgba(255,252,249,0.92);--glass:rgba(255,249,245,0.7);--input:rgba(228,218,212,0.5);--t1:#2a1f24;--t2:#6e5c65;--t3:#a8929c;--b:rgba(0,0,0,0.05);--bl:rgba(0,0,0,0.09);--sh:0 8px 32px rgba(0,0,0,0.07)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{font-size:16px;-webkit-tap-highlight-color:transparent}
+body{font-family:var(--fb);background:var(--bg);color:var(--t1);min-height:100dvh;overflow-x:hidden;line-height:1.55;transition:background var(--tr),color var(--tr)}
+.ambient{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.ambient .orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.11;animation:orbF 20s ease-in-out infinite}
+.ambient .orb:nth-child(1){width:400px;height:400px;background:radial-gradient(circle,#7a4872,transparent);top:-10%;left:-5%;animation-duration:25s}
+.ambient .orb:nth-child(2){width:350px;height:350px;background:radial-gradient(circle,#c9944a,transparent);bottom:-10%;right:-5%;animation-duration:30s;animation-delay:-8s}
+.ambient .orb:nth-child(3){width:280px;height:280px;background:radial-gradient(circle,#b5626e,transparent);top:40%;left:50%;animation-duration:22s;animation-delay:-14s}
+@keyframes orbF{0%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(30px,-40px) scale(1.1)}50%{transform:translate(-20px,30px) scale(.95)}75%{transform:translate(40px,20px) scale(1.05)}}
+[data-theme="light"] .ambient .orb{opacity:.05}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--t3);border-radius:4px}
+h1,h2,h3,h4{font-family:var(--fd);font-weight:500;line-height:1.2}a{color:var(--a);text-decoration:none}
+button{font-family:var(--fb);cursor:pointer;border:none;outline:none;background:none;color:var(--t1);font-size:.875rem}
+input,select,textarea{font-family:var(--fb);background:var(--input);border:1px solid var(--bl);color:var(--t1);border-radius:var(--rs);padding:10px 14px;font-size:.875rem;width:100%;transition:border var(--tr),box-shadow var(--tr);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--a);box-shadow:0 0 0 3px var(--ag)}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a8929c' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px}
+textarea{resize:vertical;min-height:80px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 22px;border-radius:var(--rs);font-weight:500;font-size:.875rem;transition:all var(--tr);white-space:nowrap;letter-spacing:.01em}
+.btn-p{background:var(--a);color:#0c080a;font-weight:600}.btn-p:hover{filter:brightness(1.1);transform:translateY(-1px);box-shadow:0 4px 20px var(--ag)}.btn-p:active{transform:translateY(0);filter:brightness(.95)}
+.btn-g{background:var(--glass);border:1px solid var(--bl);backdrop-filter:var(--blur)}.btn-g:hover{border-color:var(--a);background:var(--ag)}.btn-g:active{transform:scale(.97)}
+.btn-s{padding:7px 14px;font-size:.78rem}
+.btn-i{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--glass);border:1px solid var(--b);backdrop-filter:var(--blur);transition:all var(--tr)}.btn-i:hover{border-color:var(--a);transform:scale(1.05)}
+.badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:20px;font-size:.68rem;font-weight:500;background:var(--glass);border:1px solid var(--b);backdrop-filter:var(--blur);line-height:1.4}
+.card{background:var(--card);border:1px solid var(--b);border-radius:var(--r);padding:20px;backdrop-filter:var(--blur);transition:all var(--tr)}.card:hover{box-shadow:var(--sh);border-color:var(--bl);transform:translateY(-1px)}
+.fam-oriental{border-top:2px solid #c9944a}.fam-fresh{border-top:2px solid #6bbf8f}.fam-woody{border-top:2px solid #8b6f47}.fam-floral{border-top:2px solid #d4829a}.fam-gourmand{border-top:2px solid #d4a574}.fam-citrus{border-top:2px solid #e8c94a}.fam-aquatic{border-top:2px solid #5ba4c9}.fam-spicy{border-top:2px solid #c96b4a}.fam-musky{border-top:2px solid #9a7fb5}.fam-amber{border-top:2px solid #d4854a}.fam-green{border-top:2px solid #6b8f6b}
+
+/* === SCORE RING — Rebuilt V10.1 === */
+.score-ring{position:relative;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center}
+.score-ring svg{display:block}
+.score-ring .ring-bg{fill:none;stroke:var(--input);stroke-linecap:round}
+.score-ring .ring-fg{fill:none;stroke-linecap:round;transition:stroke-dashoffset 1s ease}
+.score-ring .ring-val{fill:var(--a);font-family:var(--fd);font-weight:600;dominant-baseline:central;text-anchor:middle}
+.score-ring .ring-label{position:absolute;left:50%;bottom:-15px;transform:translateX(-50%);font-size:.54rem;color:var(--t3);text-transform:uppercase;letter-spacing:.12em;white-space:nowrap}
+
+.note-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.note-chip{padding:2px 8px;border-radius:12px;font-size:.64rem;background:var(--input);color:var(--t2);border:1px solid var(--b);line-height:1.4}
+.stagger>*{opacity:0;animation:staggerIn .4s ease forwards}
+.stagger>*:nth-child(1){animation-delay:.05s}.stagger>*:nth-child(2){animation-delay:.1s}.stagger>*:nth-child(3){animation-delay:.15s}.stagger>*:nth-child(4){animation-delay:.2s}.stagger>*:nth-child(5){animation-delay:.25s}.stagger>*:nth-child(6){animation-delay:.3s}.stagger>*:nth-child(7){animation-delay:.35s}.stagger>*:nth-child(8){animation-delay:.4s}
+@keyframes staggerIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.combo-cover{height:6px;border-radius:var(--r) var(--r) 0 0;margin:-20px -20px 16px;background:linear-gradient(90deg,var(--c1,#7a4872),var(--c2,#c9944a))}
+.shelf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.shelf-item{text-align:center;padding:16px 12px}
+.shelf-item .si-bottle{font-size:2.5rem;margin-bottom:6px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.3))}
+.shelf-item .si-name{font-family:var(--fd);font-size:.95rem;font-weight:600;margin-bottom:2px}
+.shelf-item .si-brand{font-size:.7rem;color:var(--t2)}
+.shelf-item .si-fam{font-size:.6rem;color:var(--t3);margin-top:4px}
+.view-toggle{display:flex;gap:4px;background:var(--input);border-radius:var(--rx);padding:2px}
+.view-toggle button{padding:4px 10px;border-radius:var(--rx);font-size:.75rem;color:var(--t3);transition:all var(--tr)}.view-toggle button.active{background:var(--card);color:var(--t1);box-shadow:0 1px 4px rgba(0,0,0,.2)}
+#app{position:relative;z-index:1}.app-layout{display:flex;min-height:100dvh}
+.side-nav{display:none;width:240px;flex-shrink:0;background:var(--bg2);border-right:1px solid var(--b);padding:24px 12px;position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100}
+.side-nav .nav-logo{font-family:var(--fd);font-size:1.6rem;font-weight:600;color:var(--a);padding:8px 12px 24px;letter-spacing:.02em}
+.nav-item{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:var(--rs);color:var(--t2);font-size:.875rem;transition:all var(--tr);margin-bottom:2px;cursor:pointer}
+.nav-item:hover{background:var(--glass);color:var(--t1)}.nav-item.active{background:var(--ag);color:var(--a);font-weight:500}
+.nav-item svg{width:20px;height:20px;flex-shrink:0}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;height:var(--nh);background:var(--bg2);border-top:1px solid var(--b);backdrop-filter:var(--blur);display:flex;align-items:center;justify-content:space-around;z-index:100;padding-bottom:env(safe-area-inset-bottom,0)}
+.nav-tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px;color:var(--t3);font-size:.65rem;font-weight:500;transition:all var(--tr);cursor:pointer}
+.nav-tab svg{width:22px;height:22px}.nav-tab.active{color:var(--a)}
+.main-content{flex:1;padding:20px 20px calc(var(--nh)+20px);max-width:800px;margin:0 auto;width:100%}
+.page{display:none;animation:fadeIn .35s ease}.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes heartPop{0%{transform:scale(1)}30%{transform:scale(1.4)}60%{transform:scale(.9)}100%{transform:scale(1)}}
+.page-header{margin-bottom:24px}.page-header h1{font-size:1.8rem;margin-bottom:4px}.page-header p{color:var(--t2);font-size:.875rem}
+.section-title{font-family:var(--fd);font-size:1.15rem;font-weight:500;margin-bottom:12px}
+.empty-state{text-align:center;padding:48px 24px;color:var(--t3)}.empty-state .empty-icon{font-size:2.5rem;margin-bottom:12px;opacity:.6}.empty-state h3{font-family:var(--fd);font-size:1.2rem;color:var(--t2);margin-bottom:8px}.empty-state p{font-size:.85rem;max-width:280px;margin:0 auto 16px;line-height:1.6}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px}.stat-card{text-align:center;padding:16px 8px}.stat-num{font-family:var(--fd);font-size:1.8rem;font-weight:600;color:var(--a)}.stat-label{font-size:.7rem;color:var(--t3);text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.carousel{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}.carousel>*{scroll-snap-align:start;flex-shrink:0}.carousel::-webkit-scrollbar{height:0}
+.bar-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}.bar-label{font-size:.7rem;color:var(--t3);width:72px;flex-shrink:0;text-transform:capitalize}.bar-track{flex:1;height:5px;background:var(--input);border-radius:3px;overflow:hidden}.bar-fill{height:100%;border-radius:3px;transition:width .8s ease}.bar-value{font-size:.7rem;color:var(--t2);min-width:28px;text-align:right;font-weight:500}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);z-index:200;display:flex;align-items:flex-end;justify-content:center;animation:fadeIn .2s ease}
+.modal-content{background:var(--bg2);border:1px solid var(--b);border-radius:var(--r) var(--r) 0 0;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;padding:24px;animation:slideUp .3s ease}
+.modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.modal-header h2{font-family:var(--fd);font-size:1.3rem}
+.form-group{margin-bottom:14px}.form-group label{display:block;font-size:.72rem;color:var(--t2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em;font-weight:500}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chip-group{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:5px 12px;border-radius:20px;font-size:.75rem;background:var(--input);border:1px solid var(--b);cursor:pointer;transition:all var(--tr);user-select:none}.chip.selected{background:var(--ag);border-color:var(--a);color:var(--a)}
+.range-row{display:flex;align-items:center;gap:10px}.range-row input[type="range"]{flex:1;-webkit-appearance:none;height:4px;background:var(--input);border-radius:2px;border:none;padding:0}.range-row input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;background:var(--a);border-radius:50%;cursor:pointer;box-shadow:0 0 8px var(--ag)}.range-val{font-size:.8rem;color:var(--t2);min-width:24px;text-align:center}
+.search-bar{position:relative;margin-bottom:16px}.search-bar input{padding-left:38px}.search-bar svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--t3)}
+.search-dropdown{position:absolute;top:100%;left:0;right:0;background:var(--bg2);border:1px solid var(--bl);border-radius:0 0 var(--rs) var(--rs);max-height:240px;overflow-y:auto;z-index:10;display:none}
+.search-dropdown.open{display:block}
+.search-dropdown .sd-item{padding:10px 14px;cursor:pointer;border-bottom:1px solid var(--b);transition:background .2s}.search-dropdown .sd-item:hover{background:var(--glass)}.sd-item .sd-name{font-weight:600;font-size:.875rem}.sd-item .sd-meta{font-size:.75rem;color:var(--t2)}
+.filter-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:16px}.filter-row::-webkit-scrollbar{height:0}
+
+/* === ONBOARDING V10.1 === */
+.onboarding{position:fixed;inset:0;z-index:300;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;overflow-y:auto}
+.ob-step{display:none;text-align:center;max-width:420px;animation:fadeIn .5s ease}.ob-step.active{display:flex;flex-direction:column;align-items:center}
+.ob-logo{font-family:var(--fd);font-size:2.6rem;font-weight:600;color:var(--a);letter-spacing:.04em;margin-bottom:8px}
+.ob-icon{font-size:3.5rem;margin-bottom:16px;filter:drop-shadow(0 4px 16px rgba(201,148,74,.3))}
+.ob-title{font-family:var(--fd);font-size:2rem;font-weight:500;margin-bottom:10px;line-height:1.12;letter-spacing:-.01em}.ob-sub{color:var(--t2);font-size:.92rem;line-height:1.6;margin-bottom:28px;max-width:360px}
+.ob-dots{display:flex;gap:8px;margin-bottom:28px}.ob-dot{width:8px;height:8px;border-radius:50%;background:var(--t3);transition:all var(--tr)}.ob-dot.active{background:var(--a);width:24px;border-radius:4px}
+.ob-input{width:100%;max-width:300px;text-align:center;font-size:1.1rem;padding:14px;margin-bottom:20px;font-family:var(--fd);letter-spacing:.02em}
+.ob-pref-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:100%;max-width:340px;margin-bottom:24px}
+.ob-pref{padding:14px 16px;border-radius:14px;background:var(--input);border:2px solid transparent;cursor:pointer;transition:all .25s ease;text-align:left}
+.ob-pref:hover{border-color:rgba(201,148,74,.3);transform:translateY(-1px)}
+.ob-pref.selected{border-color:var(--a);background:var(--ag)}
+.ob-pref .pref-icon{font-size:1.4rem;margin-bottom:4px}
+.ob-pref .pref-name{font-weight:600;font-size:.85rem;margin-bottom:2px}
+.ob-pref .pref-desc{font-size:.7rem;color:var(--t3)}
+
+.smart-add-picker{display:flex;flex-direction:column;gap:12px;padding:8px 0}
+.smart-add-option{display:flex;align-items:center;gap:16px;padding:18px 20px;background:var(--input);border:1px solid var(--bl);border-radius:var(--r);cursor:pointer;transition:all var(--tr)}.smart-add-option:hover{border-color:var(--a);transform:translateY(-2px);box-shadow:var(--sh)}
+.smart-add-option .sao-icon{font-size:1.8rem;flex-shrink:0}.smart-add-option .sao-text h3{font-family:var(--fd);font-size:1.05rem;font-weight:600;margin-bottom:2px}.smart-add-option .sao-text p{font-size:.8rem;color:var(--t3)}
+.smart-add-option .sao-ai{margin-left:auto;padding:3px 10px;border-radius:20px;font-size:.65rem;font-weight:600;background:linear-gradient(135deg,var(--ap),var(--a));color:#fff;letter-spacing:.04em;text-transform:uppercase}
+.ai-loading{display:flex;flex-direction:column;align-items:center;padding:40px 20px;text-align:center}
+.ai-loading .ai-spinner{width:48px;height:48px;border:3px solid var(--bl);border-top-color:var(--a);border-radius:50%;animation:spin .8s linear infinite;margin-bottom:16px}
+.ai-confidence{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:20px;font-size:.7rem;font-weight:600;margin-bottom:16px}
+.ai-confidence.high{background:rgba(107,143,113,.2);color:var(--as);border:1px solid rgba(107,143,113,.3)}
+.ai-confidence.medium{background:rgba(201,148,74,.2);color:var(--a);border:1px solid rgba(201,148,74,.3)}
+.ai-confidence.low{background:rgba(181,98,110,.2);color:var(--ar);border:1px solid rgba(181,98,110,.3)}
+.ai-identified-banner{display:flex;align-items:center;gap:10px;padding:12px 16px;background:linear-gradient(135deg,rgba(122,72,114,.12),rgba(201,148,74,.08));border:1px solid rgba(201,148,74,.15);border-radius:var(--rs);margin-bottom:16px;font-size:.85rem}.ai-identified-banner strong{color:var(--a)}
+.upload-zone{border:2px dashed var(--bl);border-radius:var(--r);padding:32px 20px;text-align:center;cursor:pointer;transition:all var(--tr);position:relative;overflow:hidden}.upload-zone:hover{border-color:var(--a);background:var(--ag)}.upload-zone input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.tab-row{display:flex;gap:2px;margin-bottom:16px;background:var(--input);border-radius:var(--rs);padding:3px}.tab-btn{flex:1;padding:8px;text-align:center;border-radius:var(--rx);font-size:.8rem;font-weight:500;color:var(--t3);transition:all var(--tr)}.tab-btn.active{background:var(--card);color:var(--t1);box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.journal-entry{border-left:3px solid var(--a);padding-left:16px;margin-bottom:16px}.journal-entry .je-date{font-size:.75rem;color:var(--t3);margin-bottom:4px}.journal-entry .je-frag{font-family:var(--fd);font-size:1.05rem;font-weight:600}.journal-entry .je-meta{display:flex;gap:12px;font-size:.8rem;color:var(--t2);margin:4px 0;flex-wrap:wrap}
+.post-card{margin-bottom:12px}.post-card .post-author{font-size:.8rem;color:var(--t2);margin-bottom:4px}.post-card .post-title{font-family:var(--fd);font-size:1.1rem;font-weight:600;margin-bottom:4px}.post-card .post-content{font-size:.85rem;color:var(--t2);margin-bottom:8px;line-height:1.5}.post-card .post-actions{display:flex;gap:16px;align-items:center}.post-card .post-actions button{font-size:.8rem;color:var(--t3);display:flex;align-items:center;gap:4px}.post-card .post-actions button:hover{color:var(--a)}
+.comment{padding:10px;margin-top:8px;background:var(--input);border-radius:var(--rs)}.comment .c-author{font-size:.75rem;color:var(--t2)}.comment .c-text{font-size:.8rem;margin-top:2px}
+.edu-card{cursor:pointer}.edu-card .edu-header{display:flex;align-items:center;justify-content:space-between}.edu-card .edu-body{max-height:0;overflow:hidden;transition:max-height .4s ease}.edu-card.open .edu-body{max-height:2000px}.edu-card .edu-content{padding-top:14px;font-size:.85rem;color:var(--t2);line-height:1.7}
+canvas{display:block}
+.accent-gold{--a:#c9944a;--ag:rgba(201,148,74,.22)}.accent-rose{--a:#b5626e;--ag:rgba(181,98,110,.22)}.accent-plum{--a:#7a4872;--ag:rgba(122,72,114,.22)}.accent-amber{--a:#d4854a;--ag:rgba(212,133,74,.22)}.accent-sage{--a:#6b8f71;--ag:rgba(107,143,113,.22)}
+.toggle{width:44px;height:24px;background:var(--input);border-radius:12px;position:relative;cursor:pointer;border:1px solid var(--b);transition:all var(--tr)}.toggle.on{background:var(--a)}.toggle::after{content:'';width:18px;height:18px;background:var(--t1);border-radius:50%;position:absolute;top:2px;left:2px;transition:all var(--tr)}.toggle.on::after{left:22px}
+.sig-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:12px;font-size:.65rem;font-weight:600;background:linear-gradient(135deg,rgba(201,148,74,.2),rgba(122,72,114,.15));border:1px solid rgba(201,148,74,.25);color:var(--a)}
+.wardrobe-meter{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.wardrobe-slot{flex:1;min-width:70px;text-align:center;padding:10px 4px;border-radius:var(--rs);background:var(--input);border:1px solid var(--b);font-size:.68rem;color:var(--t3);transition:all var(--tr)}.wardrobe-slot.filled{border-color:var(--a);color:var(--a);background:var(--ag)}.wardrobe-slot .ws-icon{font-size:1.2rem;display:block;margin-bottom:2px}
+.rec-card{padding:10px 14px;border-radius:var(--rs);background:var(--input);border:1px solid var(--b);cursor:pointer;transition:all var(--tr)}.rec-card:hover{border-color:var(--a);transform:translateY(-1px)}.rc-name{font-weight:600;font-size:.875rem}.rc-brand{font-size:.75rem;color:var(--t2)}.rc-reason{font-size:.7rem;color:var(--t3);margin-top:2px}
+.settings-section{margin-bottom:20px}.settings-section-title{font-size:.7rem;color:var(--t3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px;padding-left:4px}
+.settings-row{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--b)}.settings-row:last-child{border-bottom:none}.settings-row .sr-left{display:flex;align-items:center;gap:12px}.settings-row .sr-icon{font-size:1.1rem;width:24px;text-align:center}.settings-row .sr-label{font-size:.875rem}.settings-row .sr-desc{font-size:.75rem;color:var(--t3)}.settings-row .sr-right{color:var(--t3);font-size:.8rem}
+.toast{position:fixed;bottom:calc(var(--nh)+16px);left:50%;transform:translateX(-50%) translateY(100px);background:var(--bg2);border:1px solid var(--a);color:var(--t1);padding:12px 24px;border-radius:var(--rs);font-size:.875rem;z-index:250;transition:transform .4s ease;box-shadow:0 8px 32px rgba(0,0,0,.4);display:flex;align-items:center;gap:8px}.toast.show{transform:translateX(-50%) translateY(0)}
+.idea-card{padding:14px;border-radius:var(--rs);background:var(--input);border:1px solid var(--b);cursor:pointer;transition:all var(--tr);margin-bottom:8px}.idea-card:hover{border-color:var(--a);background:var(--glass)}
+.idea-card .ic-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.idea-card .ic-name{font-weight:600;font-size:.9rem}.idea-card .ic-layers{font-size:.78rem;color:var(--t2)}.idea-card .ic-vibe{font-size:.7rem;color:var(--a);margin-top:4px}
+
+/* === V9/V10 visual system === */
+.hero-shell{position:relative;overflow:hidden;padding:28px;border-radius:28px;background:
+ linear-gradient(135deg, rgba(201,148,74,.16), rgba(122,72,114,.12) 45%, rgba(12,8,10,.15)),
+ radial-gradient(circle at top right, rgba(255,255,255,.09), transparent 35%),
+ var(--card);border:1px solid rgba(255,255,255,.08);box-shadow:var(--sh)}
+.hero-shell::after{content:'';position:absolute;right:-50px;top:-30px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(201,148,74,.18),transparent 62%);filter:blur(4px)}
+.hero-grid{display:grid;grid-template-columns:1.2fr .9fr;gap:18px;align-items:stretch}
+.hero-kicker{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a);font-weight:700;margin-bottom:10px}
+.hero-title{font-size:2.3rem;line-height:1.02;margin-bottom:10px}
+.hero-copy{font-size:.9rem;color:var(--t2);max-width:520px;margin-bottom:18px;line-height:1.6}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.hero-stat{padding:16px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);backdrop-filter:var(--blur)}
+.hero-stat .num{font-family:var(--fd);font-size:1.65rem;color:var(--a)}
+.hero-stat .lab{font-size:.68rem;color:var(--t3);text-transform:uppercase;letter-spacing:.1em}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:24px 0 14px}
+.section-head .eyebrow{font-size:.7rem;color:var(--t3);text-transform:uppercase;letter-spacing:.12em;margin-bottom:4px}
+.section-head h2{font-size:1.3rem}
+.lux-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.store-row{display:flex;gap:14px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity}.store-row::-webkit-scrollbar{height:0}
+.store-row>*{scroll-snap-align:start}
+.store-card,.fragrance-card-v9{position:relative;min-width:246px;max-width:278px;background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01));border:1px solid rgba(255,255,255,.08);border-radius:24px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.22);transition:transform .28s ease,border-color .28s ease, box-shadow .28s ease;flex-shrink:0}
+.store-card:hover,.fragrance-card-v9:hover{transform:translateY(-3px);border-color:rgba(201,148,74,.45);box-shadow:0 18px 34px rgba(0,0,0,.28)}
+.card-hero{position:relative;padding:18px 18px 12px;min-height:172px;background:radial-gradient(circle at 25% 12%, rgba(255,255,255,.08), transparent 28%),linear-gradient(180deg, rgba(255,255,255,.06), transparent)}
+.card-bottom{padding:0 18px 18px}
+.family-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:.62rem;text-transform:uppercase;letter-spacing:.14em;border:1px solid rgba(255,255,255,.08);background:rgba(8,8,8,.22);backdrop-filter:blur(10px);font-weight:700}
+.price-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:.72rem;background:rgba(201,148,74,.16);border:1px solid rgba(201,148,74,.25);color:var(--a);font-weight:700}
+.bottle-art{--glass1:rgba(255,255,255,.1);--glass2:rgba(255,255,255,.04);position:relative;width:94px;height:126px;margin:22px auto 8px;border-radius:20px 20px 16px 16px;background:linear-gradient(180deg,var(--glass1),var(--glass2));border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 12px 30px rgba(0,0,0,.25)}
+.bottle-art::before{content:'';position:absolute;left:50%;transform:translateX(-50%);top:-14px;width:34px;height:18px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16)}
+.bottle-art::after{content:'';position:absolute;inset:10px;left:14px;right:14px;top:28px;border-radius:14px 14px 10px 10px;background:linear-gradient(180deg,var(--liq1, rgba(201,148,74,.32)),var(--liq2, rgba(122,72,114,.25)));box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.bottle-shine{position:absolute;left:18px;top:18px;width:18px;height:76px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.22),transparent);filter:blur(.5px);opacity:.85}
+.bottle-mono{position:absolute;inset:auto 0 18px;z-index:2;text-align:center;font-family:var(--fd);font-size:1.15rem;font-weight:700;letter-spacing:.08em;color:rgba(255,255,255,.9);text-shadow:0 2px 6px rgba(0,0,0,.25)}
+.bottle-family-backdrop{position:absolute;inset:18px;border-radius:24px;background:radial-gradient(circle at center, var(--glow, rgba(201,148,74,.25)), transparent 65%);filter:blur(18px);opacity:.88}
+.product-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.product-name{font-family:var(--fd);font-size:1.15rem;line-height:1.08;margin-bottom:2px}
+.product-brand{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--t3)}
+.product-sub{font-size:.8rem;color:var(--t2);line-height:1.5}
+.product-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.product-actions .btn{padding:7px 12px}
+.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.metric{padding:8px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);text-align:center}
+.metric .m-label{font-size:.58rem;color:var(--t3);text-transform:uppercase;letter-spacing:.09em}
+.metric .m-val{font-family:var(--fd);font-size:1rem;color:var(--t1)}
+.detail-hero{position:relative;padding:20px;border-radius:24px;background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.08);overflow:hidden;margin-bottom:18px}
+.detail-layout{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:center}
+.detail-bottle-wrap{position:relative;padding:12px;border-radius:22px;background:radial-gradient(circle at top, rgba(255,255,255,.08), transparent 45%), rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.06);min-height:245px;display:flex;align-items:center;justify-content:center}
+.detail-bottle-wrap .bottle-art{width:120px;height:160px}
+.detail-bottle-wrap .bottle-art::before{width:42px;height:20px;top:-16px}
+.detail-bottle-wrap .bottle-art::after{top:30px}
+.compare-strip{padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);margin-bottom:14px}
+.compare-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.compare-cell{padding:10px;border-radius:14px;background:rgba(255,255,255,.025);text-align:center}
+.compare-cell .label{font-size:.62rem;color:var(--t3);text-transform:uppercase;letter-spacing:.1em}
+.compare-cell .delta{font-family:var(--fd);font-size:1.08rem}
+.tag-stack{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0}
+.store-shell{display:flex;flex-direction:column;gap:18px}
+.store-toolbar{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;margin-bottom:6px}
+.store-search-input{position:relative}
+.store-search-input input{padding-left:38px}
+.store-search-input svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--t3)}
+.scroll-hint{font-size:.72rem;color:var(--t3)}
+.combo-card-v9{position:relative;background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:18px;overflow:hidden}
+.combo-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+.combo-node{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);font-size:.76rem}
+.combo-arrow{color:var(--a);font-size:1rem}
+.combo-cover.v9{height:9px;border-radius:18px 18px 0 0;margin:-18px -18px 16px}
+.type-badge{display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.08);font-size:.62rem;text-transform:uppercase;letter-spacing:.1em;color:var(--t2);background:rgba(255,255,255,.04);font-weight:700}
+.kicker-line{font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;color:var(--t3)}
+.smart-results{display:flex;flex-direction:column;gap:10px;max-height:300px;overflow:auto;padding-right:4px}
+.smart-row{display:flex;gap:12px;padding:12px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);cursor:pointer;transition:all .22s ease}
+.smart-row:hover{border-color:rgba(201,148,74,.45);transform:translateY(-1px)}
+.smart-row .mini-bottle{width:54px;height:72px;position:relative;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.14);flex-shrink:0}
+.smart-row .mini-bottle::after{content:'';position:absolute;inset:8px;top:20px;border-radius:10px;background:linear-gradient(180deg,var(--liq1, rgba(201,148,74,.3)),var(--liq2, rgba(122,72,114,.24)))}
+.identity-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.identity-card{padding:18px;border-radius:22px;background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.08)}
+.identity-card h3{font-size:1.05rem;margin-bottom:8px}
+.closet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.closet-card{padding:16px;border-radius:24px;background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.018));border:1px solid rgba(255,255,255,.08);cursor:pointer;transition:all .25s ease}
+.closet-card:hover{transform:translateY(-3px);border-color:rgba(201,148,74,.35)}
+.closet-card .bottle-art{width:76px;height:104px;margin:10px auto}
+.filter-group{display:flex;gap:8px;overflow:auto;padding-bottom:8px}
+.filter-group .chip{white-space:nowrap}
+.theme-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+.info-list{display:flex;flex-direction:column;gap:8px}
+.info-list .row{display:flex;justify-content:space-between;gap:12px;font-size:.84rem;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.info-list .row:last-child{border-bottom:none}
+
+/* === Intelligence cards V10.1 === */
+.intel-card{padding:16px;border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.04),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.07);margin-bottom:10px}
+.intel-card .intel-label{font-size:.66rem;text-transform:uppercase;letter-spacing:.12em;color:var(--t3);margin-bottom:6px}
+.intel-card h3{font-family:var(--fd);font-size:1.1rem;margin-bottom:4px}
+.intel-card .intel-sub{font-size:.78rem;color:var(--t2);line-height:1.5}
+.intel-card .intel-action{margin-top:10px}
+/* Combo warning badge */
+.combo-warn{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:12px;font-size:.65rem;font-weight:600;border:1px solid}
+.combo-warn.warn-sweet{background:rgba(212,165,116,.12);border-color:rgba(212,165,116,.3);color:#d4a574}
+.combo-warn.warn-loud{background:rgba(181,98,110,.12);border-color:rgba(181,98,110,.3);color:var(--ar)}
+.combo-warn.warn-redundant{background:rgba(154,127,181,.12);border-color:rgba(154,127,181,.3);color:#9a7fb5}
+.combo-warn.warn-overlayer{background:rgba(201,148,74,.12);border-color:rgba(201,148,74,.3);color:var(--a)}
+/* Health score ring label */
+.health-ring-wrap{display:flex;align-items:center;gap:14px;margin:12px 0}
+.health-ring-wrap .health-label{font-size:.82rem;color:var(--t2);line-height:1.5}
+
+@media(min-width:769px){.side-nav{display:flex;flex-direction:column}.bottom-nav{display:none}.main-content{margin-left:240px;padding:32px 40px;max-width:900px}.modal-content{border-radius:var(--r);max-width:560px}.modal-overlay{align-items:center}}
+@media(max-width:480px){.grid-2{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}.detail-layout{grid-template-columns:1fr}.hero-grid{grid-template-columns:1fr}.store-toolbar{grid-template-columns:1fr}}
+@media(max-width:768px){.hero-grid,.detail-layout{grid-template-columns:1fr}.store-toolbar{grid-template-columns:1fr}.hero-title{font-size:1.85rem}.detail-bottle-wrap{min-height:190px}}
+.mb-4{margin-bottom:4px}.mb-8{margin-bottom:8px}.mb-12{margin-bottom:12px}.mb-16{margin-bottom:16px}.mb-20{margin-bottom:20px}.mb-24{margin-bottom:24px}
+.text-accent{color:var(--a)}.flex-between{display:flex;align-items:center;justify-content:space-between}.delete-btn{color:var(--ar)!important}
+.confirm-dialog{text-align:center;padding:20px 0}.confirm-dialog p{margin-bottom:20px;color:var(--t2)}.confirm-dialog .btn-row{display:flex;gap:12px;justify-content:center}
+</style>
+</head>
+<body>
+<div class="ambient"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+<div id="app">
+<!-- Onboarding V10.1 -->
+<div class="onboarding" id="onboarding" style="display:none">
+  <div class="ob-step active" data-step="0">
+    <div class="ob-logo">Scentory</div>
+    <div class="ob-icon">✦</div>
+    <div class="ob-title">Your Personal Fragrance Concierge</div>
+    <p class="ob-sub">Curate your collection, build intelligent layering routines, and discover your true scent identity.</p>
+    <div class="ob-dots"><span class="ob-dot active"></span><span class="ob-dot"></span><span class="ob-dot"></span><span class="ob-dot"></span></div>
+    <button class="btn btn-p" onclick="OB.next()">Begin Your Journey</button>
+  </div>
+  <div class="ob-step" data-step="1">
+    <div class="ob-icon">🌸</div>
+    <div class="ob-title">What Should We Call You?</div>
+    <p class="ob-sub">Personalizes your greeting, journal, and scent identity.</p>
+    <div class="ob-dots"><span class="ob-dot"></span><span class="ob-dot active"></span><span class="ob-dot"></span><span class="ob-dot"></span></div>
+    <input class="ob-input" id="ob-name" placeholder="Your name" autocomplete="off">
+    <button class="btn btn-p" onclick="OB.next()">Continue</button>
+  </div>
+  <div class="ob-step" data-step="2">
+    <div class="ob-icon">🪄</div>
+    <div class="ob-title">Your Scent Mood</div>
+    <p class="ob-sub">Pick what speaks to you. This helps Scentory tune your recommendations.</p>
+    <div class="ob-dots"><span class="ob-dot"></span><span class="ob-dot"></span><span class="ob-dot active"></span><span class="ob-dot"></span></div>
+    <div class="ob-pref-grid" id="ob-prefs">
+      <div class="ob-pref selected" data-pref="warm" onclick="OB.togglePref(this)"><div class="pref-icon">🍯</div><div class="pref-name">Warm & Sweet</div><div class="pref-desc">Vanilla, amber, gourmand</div></div>
+      <div class="ob-pref" data-pref="fresh" onclick="OB.togglePref(this)"><div class="pref-icon">🌿</div><div class="pref-name">Clean & Fresh</div><div class="pref-desc">Citrus, aquatic, green</div></div>
+      <div class="ob-pref" data-pref="dark" onclick="OB.togglePref(this)"><div class="pref-icon">🔥</div><div class="pref-name">Dark & Bold</div><div class="pref-desc">Oud, spice, leather</div></div>
+      <div class="ob-pref" data-pref="layering" onclick="OB.togglePref(this)"><div class="pref-icon">🪔</div><div class="pref-name">Layering Lover</div><div class="pref-desc">Oils, mists, routines</div></div>
+    </div>
+    <button class="btn btn-p" onclick="OB.next()">Continue</button>
+  </div>
+  <div class="ob-step" data-step="3">
+    <div class="ob-icon">💎</div>
+    <div class="ob-title">You're In</div>
+    <p class="ob-sub">Scentory is loaded with a curated demo wardrobe so you can explore immediately. Add your own products anytime.</p>
+    <div class="ob-dots"><span class="ob-dot"></span><span class="ob-dot"></span><span class="ob-dot"></span><span class="ob-dot active"></span></div>
+    <button class="btn btn-p mb-12" onclick="OB.finish()">Enter Scentory</button>
+    <button class="btn btn-g btn-s" onclick="OB.loadDemo()">Start fresh with demo only</button>
+  </div>
+</div>
+<div class="app-layout" id="app-layout" style="display:none">
+  <nav class="side-nav"><div class="nav-logo">Scentory</div>
+    <div class="nav-item active" data-page="home" onclick="NAV.go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1h-2z"/></svg>Home</div>
+    <div class="nav-item" data-page="collection" onclick="NAV.go('collection')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>Collection</div>
+    <div class="nav-item" data-page="layering" onclick="NAV.go('layering')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>Layering Studio</div>
+    <div class="nav-item" data-page="profile" onclick="NAV.go('profile')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8v8m-4-5v5m-4-2v2m-2 4h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>Scent Profile</div>
+    <div class="nav-item" data-page="wishlist" onclick="NAV.go('wishlist')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>Wishlist</div>
+    <div class="nav-item" data-page="journal" onclick="NAV.go('journal')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>Journal</div>
+    <div class="nav-item" data-page="community" onclick="NAV.go('community')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>Community</div>
+    <div class="nav-item" data-page="education" onclick="NAV.go('education')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>Education</div>
+    <div class="nav-item" data-page="settings" onclick="NAV.go('settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>Settings</div>
+  </nav>
+  <nav class="bottom-nav">
+    <div class="nav-tab active" data-page="home" onclick="NAV.go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0v-4a1 1 0 011-1h2a1 1 0 011 1v4"/></svg>Home</div>
+    <div class="nav-tab" data-page="collection" onclick="NAV.go('collection')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>Collection</div>
+    <div class="nav-tab" data-page="layering" onclick="NAV.go('layering')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>Studio</div>
+    <div class="nav-tab" data-page="journal" onclick="NAV.go('journal')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>Journal</div>
+    <div class="nav-tab" data-page="more" onclick="NAV.toggleMore()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg>More</div>
+  </nav>
+  <div class="modal-overlay" id="more-menu" style="display:none" onclick="NAV.closeMore(event)"><div class="modal-content" style="padding-bottom:32px"><div class="modal-header"><h2>More</h2><button class="btn-i" onclick="NAV.closeMore()">✕</button></div><div style="display:flex;flex-direction:column;gap:4px"><div class="nav-item" onclick="NAV.go('profile');NAV.closeMore()">📊 Scent Profile</div><div class="nav-item" onclick="NAV.go('wishlist');NAV.closeMore()">🔖 Wishlist</div><div class="nav-item" onclick="NAV.go('community');NAV.closeMore()">👥 Community</div><div class="nav-item" onclick="NAV.go('education');NAV.closeMore()">🎓 Education</div><div class="nav-item" onclick="NAV.go('settings');NAV.closeMore()">⚙️ Settings</div></div></div></div>
+  <main class="main-content"><div class="page active" id="page-home"></div><div class="page" id="page-collection"></div><div class="page" id="page-layering"></div><div class="page" id="page-profile"></div><div class="page" id="page-wishlist"></div><div class="page" id="page-journal"></div><div class="page" id="page-community"></div><div class="page" id="page-education"></div><div class="page" id="page-settings"></div></main>
+</div>
+<div id="modal-root"></div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+/* Scentory V10.1 | Sprint 3A — premium refinement + intelligence */
+(function(){
+const STORE_KEY='scentory_v9';
+const LEGACY_KEYS=['scentory_v9','scentory_v8','scentory_v4'];
+const PRODUCT_TYPES={fragrance:{label:'Fragrance',order:5,icon:'💎'},body_mist:{label:'Body Mist',order:4,icon:'☁️'},body_spray:{label:'Body Spray',order:4,icon:'🌬️'},body_oil:{label:'Body Oil',order:2,icon:'🫧'},body_cream:{label:'Body Cream',order:1,icon:'🧴'},lotion:{label:'Lotion',order:1,icon:'🧴'},fragrance_oil:{label:'Fragrance Oil',order:3,icon:'🪔'},roll_on_oil:{label:'Roll-On Oil',order:3,icon:'🪔'}};
+const FAMILIES=['oriental','fresh','woody','floral','gourmand','citrus','aquatic','spicy','musky','amber','green'];
+const FAMILY_COLORS={oriental:'#cf9c57',fresh:'#6bbf8f',woody:'#8b6f47',floral:'#d4829a',gourmand:'#d4a574',citrus:'#e8c94a',aquatic:'#5ba4c9',spicy:'#c96b4a',musky:'#9a7fb5',amber:'#d4854a',green:'#6b8f6b'};
+const FAMILY_EMOJI={oriental:'✨',fresh:'🌿',woody:'🌲',floral:'🌸',gourmand:'🍯',citrus:'🍋',aquatic:'🌊',spicy:'🔥',musky:'💜',amber:'💎',green:'🍃'};
+const SEASONS=['spring','summer','fall','winter'];
+const OCCASIONS=['date night','office','casual','nightlife','gym','travel','formal','everyday'];
+const VIBES=['cozy','fresh','bold','clean','sweet','dark','romantic','powerful','elegant','soft'];
+const COMPAT={oriental:{oriental:92,gourmand:88,amber:95,spicy:90,woody:80,musky:78,floral:60,fresh:35,citrus:42,aquatic:28,green:34},fresh:{fresh:90,citrus:92,aquatic:94,green:82,floral:72,woody:58,musky:55,oriental:34,gourmand:28,amber:30,spicy:40},woody:{woody:90,amber:84,oriental:80,musky:82,spicy:78,fresh:58,green:68,floral:56,gourmand:60,citrus:52,aquatic:46},floral:{floral:88,green:76,fresh:72,musky:74,citrus:66,gourmand:64,oriental:60,woody:56,amber:58,aquatic:50,spicy:46},gourmand:{gourmand:92,oriental:88,amber:90,musky:72,spicy:72,woody:62,floral:64,fresh:32,citrus:36,aquatic:25,green:30},citrus:{citrus:88,fresh:92,aquatic:84,green:80,floral:68,woody:50,musky:48,oriental:42,amber:38,gourmand:36,spicy:46},aquatic:{aquatic:92,fresh:94,citrus:84,green:80,woody:44,floral:52,musky:50,oriental:28,amber:26,gourmand:24,spicy:34},spicy:{spicy:88,oriental:90,amber:86,woody:78,musky:72,gourmand:74,fresh:40,citrus:44,floral:48,green:44,aquatic:34},musky:{musky:90,woody:82,oriental:78,amber:80,spicy:72,gourmand:70,floral:74,fresh:56,citrus:50,aquatic:50,green:50},amber:{amber:95,oriental:95,gourmand:90,spicy:86,woody:84,musky:80,floral:58,fresh:30,citrus:38,aquatic:26,green:34},green:{green:88,fresh:82,citrus:80,aquatic:80,woody:66,floral:76,musky:50,spicy:44,oriental:34,amber:34,gourmand:30}};
+const uid=()=>Math.random().toString(36).slice(2,10);
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const today=()=>new Date().toISOString().slice(0,10);
+const getSeason=()=>{const m=new Date().getMonth();return m>=2&&m<=4?'spring':m>=5&&m<=7?'summer':m>=8&&m<=10?'fall':'winter'};
+function mono(brand,name){return ((brand||'').slice(0,1)+(name||'').slice(0,1)).toUpperCase()}
+function productTypeLabel(type){return PRODUCT_TYPES[type]?.label||type.replace(/_/g,' ')}
+function familyColor(f){return FAMILY_COLORS[f]||'#c9944a'}
+function getCompat(a,b){return (COMPAT[a]&&COMPAT[a][b])||55}
+function cap(s){return s? s.charAt(0).toUpperCase()+s.slice(1):''}
+function notesArray(p){return Array.isArray(p.notes)?p.notes:(p.notes||'').split(',').map(n=>n.trim()).filter(Boolean)}
+function seasonScoreDefault(seasons=[]){const out={spring:4,summer:4,fall:4,winter:4};seasons.forEach(s=>out[s]=8); return out;}
+function occasionScoreDefault(occasions=[]){const out={}; OCCASIONS.forEach(o=>out[o]=occasions.includes(o)?8:4); return out;}
+function createProduct(input){
+  const type=input.productType||'fragrance';
+  const order=input.applicationOrder ?? PRODUCT_TYPES[type]?.order ?? 5;
+  const notes=Array.isArray(input.notes)?input.notes:((input.notes||'').split(',').map(s=>s.trim()).filter(Boolean));
+  const p={
+    id:input.id||uid(),brand:input.brand||'',name:input.name||'',
+    displayName:input.displayName||`${input.brand||''} ${input.name||''}`.trim(),
+    productType:type,subType:input.subType||'',concentration:input.concentration||'',
+    family:input.family||'fresh',subfamily:input.subfamily||'',notes,
+    sweetness:input.sweetness ?? 5,freshness:input.freshness ?? 5,
+    projection:input.projection ?? 5,longevity:input.longevity ?? 5,
+    seasonScores:input.seasonScores||seasonScoreDefault(input.seasons||[]),
+    occasionScores:input.occasionScores||occasionScoreDefault(input.occasions||[]),
+    seasons:input.seasons||[],occasions:input.occasions||[],
+    price:input.price ?? 0,image:input.image||'',placeholderArt:input.placeholderArt||'',bottleArt:input.bottleArt||'',
+    aliases:input.aliases||[],keywords:input.keywords||[],
+    layeringRole:input.layeringRole||('fragrance'===type?'projection':(type.includes('oil')?'booster':(type==='body_mist'||type==='body_spray'?'softener':'anchor'))),
+    layeringWeight:input.layeringWeight ?? order,applicationOrder:order,
+    canBeBaseLayer: input.canBeBaseLayer ?? order<=3,
+    canBeMiddleLayer: input.canBeMiddleLayer ?? true,
+    canBeTopLayer: input.canBeTopLayer ?? order>=4,
+    complimentsScore:input.complimentsScore ?? Math.round((input.projection??5)*8 + (input.sweetness??5)*3),
+    popularityScore:input.popularityScore ?? 60,
+    uniquenessScore:input.uniquenessScore ?? 55,
+    layeringFriendliness:input.layeringFriendliness ?? Math.round(70 + (getCompat(input.family||'fresh', input.family||'fresh')-55)/2),
+    similarIds:input.similarIds||[],complementIds:input.complementIds||[],
+    metadataConfidence:input.metadataConfidence||'estimated',
+    editableEstimatedData:input.editableEstimatedData !== false,
+    favorite:!!input.favorite,inCollection:!!input.inCollection,addedAt:input.addedAt||Date.now()
+  };
+  p.searchText=(p.displayName+' '+p.brand+' '+p.name+' '+p.aliases.join(' ')+' '+p.keywords.join(' ')+' '+notes.join(' ')).toLowerCase();
+  return p;
+}
+const CATALOG=[
+createProduct({id:'khamrah',brand:'Lattafa',name:'Khamrah',productType:'fragrance',subType:'warm spicy gourmand',concentration:'EDP',family:'amber',subfamily:'gourmand amber',notes:['Cinnamon','Dates','Praline','Tonka','Vanilla','Amberwood'],sweetness:9,freshness:2,projection:8,longevity:9,seasons:['fall','winter'],occasions:['date night','nightlife','formal'],price:38,popularityScore:86,uniquenessScore:71,keywords:['boozy','sweet','warm'],aliases:['lattafa khamrah'],layeringFriendliness:88}),
+createProduct({id:'fakhar-lattafa',brand:'Lattafa',name:'Fakhar',displayName:'Lattafa Fakhar',productType:'body_spray',subType:'perfumed body spray',concentration:'Body Spray',family:'fresh',notes:['Apple','Bergamot','Lavender','Amberwood'],sweetness:4,freshness:8,projection:5,longevity:6,seasons:['spring','summer','fall'],occasions:['everyday','gym','casual','office'],price:12,popularityScore:68,uniquenessScore:48,keywords:['fresh','clean'],aliases:['fakhar lattafa perfumed body spray'],layeringRole:'freshener',layeringFriendliness:84}),
+createProduct({id:'ab-millionaire',brand:'AB Spirit',name:'Millionaire',productType:'fragrance',concentration:'EDT',family:'spicy',notes:['Blood Mandarin','Mint','Cinnamon','Leather'],sweetness:6,freshness:4,projection:6,longevity:6,seasons:['fall','winter'],occasions:['nightlife','date night','casual'],price:18,popularityScore:52,uniquenessScore:45,aliases:['ab spirit millionaire'],keywords:['1 million style'],layeringFriendliness:72}),
+createProduct({id:'st-kitts',brand:'Tommy Bahama',name:'St. Kitts',productType:'fragrance',concentration:'EDP',family:'aquatic',notes:['Starfruit','Coconut Water','Sea Salt','Driftwood'],sweetness:4,freshness:8,projection:5,longevity:5,seasons:['spring','summer'],occasions:['casual','travel','everyday'],price:26,popularityScore:58,uniquenessScore:52,aliases:['st kitts'],layeringFriendliness:78}),
+createProduct({id:'st-barts',brand:'Tommy Bahama',name:'St. Barts',productType:'fragrance',concentration:'EDP',family:'citrus',notes:['Lime','Tequila Accord','Sea Notes','Guava'],sweetness:3,freshness:9,projection:5,longevity:5,seasons:['spring','summer'],occasions:['travel','casual','gym'],price:26,popularityScore:60,uniquenessScore:50,aliases:['st barts'],layeringFriendliness:80}),
+createProduct({id:'terre-legend',brand:'Terre Legend Paris',name:'Terre Legend',displayName:'Terre Legend Paris',productType:'fragrance',concentration:'EDP',family:'woody',notes:['Citrus Peel','Pepper','Vetiver','Dry Woods'],sweetness:3,freshness:7,projection:6,longevity:6,seasons:['spring','fall'],occasions:['office','casual','formal'],price:30,popularityScore:40,uniquenessScore:55,aliases:['terre legend paris'],layeringFriendliness:75}),
+createProduct({id:'midnight-fresh',brand:'XXIV',name:'Midnight Fresh – Citrus & Sandalwood',displayName:'XXIV Midnight Fresh – Citrus & Sandalwood',productType:'fragrance',concentration:'EDP',family:'fresh',notes:['Citrus','Sandalwood','Musk'],sweetness:3,freshness:8,projection:5,longevity:6,seasons:['spring','summer'],occasions:['everyday','casual','office'],price:24,popularityScore:45,uniquenessScore:49,aliases:['midnight fresh','xxiv midnight fresh'],layeringFriendliness:79}),
+createProduct({id:'x-man-jean-marc',brand:'Jean Marc Paris',name:'X Man',displayName:'X Man – Jean Marc Paris',productType:'fragrance',concentration:'EDT',family:'fresh',notes:['Bergamot','Herbal Notes','Woods'],sweetness:3,freshness:7,projection:5,longevity:5,seasons:['spring','summer','fall'],occasions:['casual','gym','everyday'],price:16,popularityScore:38,uniquenessScore:42,aliases:['x man','jean marc x man'],layeringFriendliness:73}),
+createProduct({id:'honey-butter',brand:'The Good Scent',name:'Honey Butter',productType:'fragrance',concentration:'EDP',family:'gourmand',notes:['Honey','Butter Cream','Vanilla','Soft Musk'],sweetness:9,freshness:2,projection:6,longevity:7,seasons:['fall','winter'],occasions:['date night','casual'],price:20,popularityScore:57,uniquenessScore:62,aliases:['the good scent honey butter'],layeringFriendliness:89}),
+createProduct({id:'yara-lattafa',brand:'Lattafa',name:'Yara',productType:'fragrance',concentration:'EDP',family:'gourmand',notes:['Tropical Fruits','Vanilla','Creamy Musk','Amber'],sweetness:8,freshness:4,projection:6,longevity:7,seasons:['spring','fall','winter'],occasions:['date night','casual','everyday'],price:28,popularityScore:84,uniquenessScore:58,aliases:['yara','lattafa yara'],layeringFriendliness:90}),
+createProduct({id:'vanilla-bean-infusion',brand:'No. 06',name:'Vanilla Bean Infusion',displayName:'Vanilla Bean Infusion (No. 06)',productType:'fragrance',concentration:'EDP',family:'gourmand',notes:['Vanilla Bean','Cream','Sugar','Soft Woods'],sweetness:9,freshness:2,projection:6,longevity:7,seasons:['fall','winter'],occasions:['date night','casual','everyday'],price:22,popularityScore:50,uniquenessScore:55,aliases:['vanilla bean infusion','no 06 vanilla bean infusion'],layeringFriendliness:91}),
+createProduct({id:'sweet-on-the-outside',brand:'Finery',name:'Sweet on the Outside',productType:'body_mist',concentration:'Body Mist',family:'gourmand',notes:['Vanilla','Cream','Soft Amber'],sweetness:8,freshness:3,projection:4,longevity:4,seasons:['fall','winter'],occasions:['casual','date night','everyday'],price:15,popularityScore:72,uniquenessScore:48,aliases:['finery sweet on the outside'],layeringRole:'softener',layeringFriendliness:94}),
+createProduct({id:'fireside-vanille',brand:'Finery',name:'Fireside Vanille',productType:'fragrance',concentration:'EDP',family:'amber',notes:['Vanilla','Smoked Woods','Amber'],sweetness:8,freshness:2,projection:6,longevity:7,seasons:['fall','winter'],occasions:['date night','casual'],price:30,popularityScore:74,uniquenessScore:56,aliases:['finery fireside vanille'],layeringFriendliness:90}),
+createProduct({id:'vanilla-bourbon',brand:'Mix:Bar',name:'Vanilla Bourbon',productType:'body_mist',subType:'hair & body mist',concentration:'Hair & Body Mist',family:'amber',notes:['Vanilla','Amber','Oak'],sweetness:7,freshness:2,projection:4,longevity:4,seasons:['fall','winter'],occasions:['casual','date night'],price:18,popularityScore:70,uniquenessScore:50,aliases:['mix bar vanilla bourbon'],layeringFriendliness:92}),
+createProduct({id:'toasted-sandalwood',brand:'Forever 21',name:'Toasted Sandalwood',productType:'body_mist',concentration:'Fragrance Mist',family:'woody',notes:['Sandalwood','Soft Spice','Musk'],sweetness:4,freshness:4,projection:3,longevity:3,seasons:['fall','winter','spring'],occasions:['casual','everyday'],price:12,popularityScore:44,uniquenessScore:46,aliases:['forever 21 toasted sandalwood'],layeringFriendliness:81}),
+createProduct({id:'toasted-pistachio',brand:'Fine Fragrance Mist',name:'Toasted Pistachio',productType:'body_mist',concentration:'Fragrance Mist',family:'gourmand',notes:['Pistachio','Whipped Cream','Vanilla'],sweetness:8,freshness:2,projection:3,longevity:3,seasons:['fall','winter'],occasions:['casual','date night'],price:14,popularityScore:62,uniquenessScore:54,aliases:['toasted pistachio'],layeringFriendliness:93}),
+createProduct({id:'vanilla-skin',brand:'Vanilla Skin',name:'Vanilla Skin',productType:'body_mist',concentration:'Fragrance Mist',family:'gourmand',notes:['Skin Musk','Vanilla','Sugar'],sweetness:7,freshness:3,projection:4,longevity:4,seasons:['fall','winter','spring'],occasions:['everyday','casual'],price:18,popularityScore:66,uniquenessScore:51,aliases:['vanilla skin fragrance mist'],layeringFriendliness:91}),
+createProduct({id:'chai-eclair',brand:'Chai Éclair',name:'Chai Éclair',productType:'body_spray',concentration:'Fragrance Spray',family:'gourmand',notes:['Chai Spice','Vanilla','Caramel'],sweetness:8,freshness:2,projection:4,longevity:4,seasons:['fall','winter'],occasions:['casual','date night'],price:16,popularityScore:48,uniquenessScore:58,aliases:['chai eclair'],layeringFriendliness:88}),
+createProduct({id:'vanilla-noir',brand:'Bath & Body Works',name:'Vanilla Noir',productType:'body_spray',concentration:'Body Spray',family:'amber',notes:['Vanilla','Smoked Amber','Dark Woods'],sweetness:7,freshness:2,projection:4,longevity:4,seasons:['fall','winter'],occasions:['nightlife','date night'],price:17,popularityScore:64,uniquenessScore:57,aliases:['bath and body works vanilla noir'],layeringFriendliness:86}),
+createProduct({id:'madagascar-vanilla',brand:'NEST',name:'Madagascar Vanilla',productType:'body_mist',concentration:'Body Mist',family:'gourmand',notes:['Vanilla Bean','Coconut','Soft Musk'],sweetness:8,freshness:3,projection:4,longevity:4,seasons:['fall','winter','spring'],occasions:['casual','date night','everyday'],price:28,popularityScore:71,uniquenessScore:60,aliases:['nest madagascar vanilla'],layeringFriendliness:92}),
+createProduct({id:'cocoa-butter-oil',brand:"Palmer's",name:'Cocoa Butter Body Oil',productType:'body_oil',concentration:'Body Oil',family:'amber',notes:['Cocoa Butter','Vanilla','Soft Cocoa'],sweetness:6,freshness:2,projection:2,longevity:5,seasons:['fall','winter','spring'],occasions:['everyday','casual'],price:10,popularityScore:76,uniquenessScore:35,aliases:['palmers cocoa butter body oil'],layeringRole:'anchor',layeringFriendliness:90}),
+createProduct({id:'tahitian-vanilla-oil',brand:"Palmer's",name:'Tahitian Vanilla Body Oil',productType:'body_oil',concentration:'Body Oil',family:'gourmand',notes:['Tahitian Vanilla','Coconut','Warm Skin Musk'],sweetness:7,freshness:3,projection:2,longevity:5,seasons:['fall','winter','spring'],occasions:['everyday','date night'],price:10,popularityScore:74,uniquenessScore:42,aliases:['palmers tahitian vanilla body oil'],layeringRole:'anchor',layeringFriendliness:94}),
+createProduct({id:'eos-vanilla-cashmere',brand:'EOS',name:'Vanilla Cashmere Lotion',productType:'lotion',concentration:'Body Lotion',family:'gourmand',notes:['Vanilla','Cashmere Musk','Whipped Sugar'],sweetness:8,freshness:3,projection:2,longevity:4,seasons:['fall','winter','spring'],occasions:['everyday','casual'],price:11,popularityScore:86,uniquenessScore:44,aliases:['eos vanilla cashmere'],layeringRole:'anchor',layeringFriendliness:95}),
+createProduct({id:'after-dark-cream',brand:'Bath & Body Works',name:'After Dark Body Cream',productType:'body_cream',concentration:'Body Cream',family:'woody',notes:['Bergamot','Amber','Woods'],sweetness:4,freshness:4,projection:2,longevity:4,seasons:['fall','winter','spring'],occasions:['nightlife','date night','casual'],price:17,popularityScore:58,uniquenessScore:46,aliases:['after dark body cream'],layeringRole:'anchor',layeringFriendliness:82}),
+createProduct({id:'peco-1m-oil',brand:'PECO',name:'1 Million Oil',productType:'fragrance_oil',concentration:'Oil',family:'spicy',notes:['Cinnamon','Amber','Leather'],sweetness:6,freshness:3,projection:3,longevity:7,seasons:['fall','winter'],occasions:['nightlife','date night'],price:8,popularityScore:50,uniquenessScore:40,aliases:['1 million oil','peco 1 million oil'],layeringRole:'booster',layeringFriendliness:76}),
+createProduct({id:'ysl-type-oil',brand:'Oil Blend',name:'YSL-type Oil',productType:'roll_on_oil',concentration:'Roll-On Oil',family:'fresh',notes:['Apple','Amberwood','Aromatic Notes'],sweetness:4,freshness:7,projection:3,longevity:7,seasons:['spring','summer','fall'],occasions:['office','casual','everyday'],price:8,popularityScore:52,uniquenessScore:42,aliases:['ysl type oil'],layeringRole:'booster',layeringFriendliness:79}),
+createProduct({id:'french-vanilla-oil',brand:'Oil Blend',name:'French Vanilla Oil',productType:'fragrance_oil',concentration:'Fragrance Oil',family:'gourmand',notes:['French Vanilla','Cream','Tonka'],sweetness:9,freshness:1,projection:3,longevity:7,seasons:['fall','winter'],occasions:['date night','casual'],price:8,popularityScore:64,uniquenessScore:38,aliases:['french vanilla oil'],layeringRole:'booster',layeringFriendliness:96}),
+createProduct({id:'yara-oil',brand:'Oil Blend',name:'Yara Oil',productType:'roll_on_oil',concentration:'Roll-On Oil',family:'gourmand',notes:['Vanilla','Amber','Creamy Musk'],sweetness:8,freshness:3,projection:3,longevity:7,seasons:['spring','fall','winter'],occasions:['date night','casual'],price:8,popularityScore:66,uniquenessScore:40,aliases:['yara oil'],layeringRole:'booster',layeringFriendliness:94}),
+createProduct({id:'mystery-oil',brand:'Personal Blend',name:'Additional Oil Roller',productType:'roll_on_oil',concentration:'Roll-On Oil',family:'amber',notes:['Warm Amber','Skin Musk'],sweetness:6,freshness:3,projection:2,longevity:6,seasons:['fall','winter','spring'],occasions:['everyday','casual'],price:8,popularityScore:20,uniquenessScore:30,aliases:['additional oil roller from the bag','oil roller'],layeringRole:'booster',layeringFriendliness:84}),
+createProduct({id:'bleu-de-chanel',brand:'Chanel',name:'Bleu de Chanel',productType:'fragrance',concentration:'EDP',family:'woody',notes:['Citrus','Mint','Cedar','Sandalwood'],sweetness:3,freshness:6,projection:7,longevity:8,seasons:['spring','fall','winter'],occasions:['office','formal','everyday'],price:165,popularityScore:92,uniquenessScore:58,aliases:['bdc','blue de chanel'],layeringFriendliness:70}),
+createProduct({id:'baccarat-540',brand:'Maison Francis Kurkdjian',name:'Baccarat Rouge 540',productType:'fragrance',concentration:'EDP',family:'amber',notes:['Saffron','Jasmine','Ambergris','Cedar'],sweetness:8,freshness:3,projection:9,longevity:10,seasons:['fall','winter','spring'],occasions:['date night','formal','nightlife'],price:325,popularityScore:96,uniquenessScore:74,aliases:['br540','baccarat rouge'],layeringFriendliness:82}),
+createProduct({id:'dylan-blue',brand:'Versace',name:'Dylan Blue',productType:'fragrance',concentration:'EDT',family:'aquatic',notes:['Bergamot','Grapefruit','Aquatic Notes'],sweetness:3,freshness:8,projection:6,longevity:7,seasons:['spring','summer'],occasions:['office','casual','gym'],price:68,popularityScore:88,uniquenessScore:48,layeringFriendliness:78}),
+createProduct({id:'light-blue',brand:'Dolce & Gabbana',name:'Light Blue',productType:'fragrance',concentration:'EDT',family:'citrus',notes:['Sicilian Lemon','Apple','Cedar','Musk'],sweetness:2,freshness:9,projection:5,longevity:5,seasons:['spring','summer'],occasions:['casual','office','travel'],price:72,popularityScore:84,uniquenessScore:44,layeringFriendliness:80}),
+createProduct({id:'oud-wood',brand:'Tom Ford',name:'Oud Wood',productType:'fragrance',concentration:'EDP',family:'woody',notes:['Oud','Rosewood','Cardamom','Sandalwood'],sweetness:4,freshness:3,projection:6,longevity:8,seasons:['fall','winter'],occasions:['date night','formal','nightlife'],price:295,popularityScore:82,uniquenessScore:80,layeringFriendliness:72}),
+createProduct({id:'sweet-tooth',brand:'Sabrina Carpenter',name:'Sweet Tooth',productType:'fragrance',concentration:'EDP',family:'gourmand',notes:['Chocolate Marshmallow','Candied Ginger','Vanilla'],sweetness:9,freshness:2,projection:5,longevity:6,seasons:['fall','winter'],occasions:['casual','date night'],price:60,popularityScore:78,uniquenessScore:52,layeringFriendliness:88}),
+createProduct({id:'ysl-y',brand:'Yves Saint Laurent',name:'Y',productType:'fragrance',concentration:'EDP',family:'fresh',notes:['Apple','Ginger','Sage','Amberwood'],sweetness:4,freshness:7,projection:7,longevity:8,seasons:['spring','summer','fall'],occasions:['office','casual','everyday'],price:145,popularityScore:90,uniquenessScore:50,layeringFriendliness:76}),
+createProduct({id:'sauvage',brand:'Dior',name:'Sauvage',productType:'fragrance',concentration:'EDP',family:'spicy',notes:['Bergamot','Pepper','Ambroxan','Vanilla'],sweetness:3,freshness:6,projection:8,longevity:9,seasons:['fall','winter','spring'],occasions:['office','formal','everyday'],price:155,popularityScore:94,uniquenessScore:46,layeringFriendliness:64}),
+createProduct({id:'nest-madagascar-oil',brand:'NEST',name:'Madagascar Vanilla Perfume Oil',productType:'fragrance_oil',concentration:'Perfume Oil',family:'gourmand',notes:['Vanilla Bean','Coconut','Warm Musk'],sweetness:8,freshness:3,projection:3,longevity:8,seasons:['fall','winter','spring'],occasions:['date night','casual'],price:42,popularityScore:76,uniquenessScore:62,layeringFriendliness:95}),
+createProduct({id:'byredo-gypsy-water',brand:'Byredo',name:'Gypsy Water',productType:'fragrance',concentration:'EDP',family:'woody',notes:['Bergamot','Juniper','Vanilla','Sandalwood'],sweetness:4,freshness:6,projection:5,longevity:6,seasons:['spring','summer','fall'],occasions:['casual','everyday','travel'],price:230,popularityScore:72,uniquenessScore:76,layeringFriendliness:78})
+];
+const SEED_COLLECTION_IDS=['khamrah','fakhar-lattafa','ab-millionaire','st-kitts','st-barts','terre-legend','midnight-fresh','x-man-jean-marc','honey-butter','yara-lattafa','vanilla-bean-infusion','sweet-on-the-outside','fireside-vanille','vanilla-bourbon','toasted-sandalwood','toasted-pistachio','vanilla-skin','chai-eclair','vanilla-noir','madagascar-vanilla','cocoa-butter-oil','tahitian-vanilla-oil','eos-vanilla-cashmere','after-dark-cream','peco-1m-oil','ysl-type-oil','french-vanilla-oil','yara-oil','mystery-oil'];
+const DEFAULT_WISHLIST_IDS=['bleu-de-chanel','baccarat-540','oud-wood','sweet-tooth','nest-madagascar-oil','ysl-y'];
+function productById(id){return CATALOG.find(p=>p.id===id)}
+function cloneProduct(p){return JSON.parse(JSON.stringify(p))}
+function seedCollection(){return SEED_COLLECTION_IDS.map(id=>{const c=productById(id); if(!c)return null; const p=cloneProduct(c); p.inCollection=true; p.addedAt=Date.now()-Math.floor(Math.random()*1209600000); return p;}).filter(Boolean)}
+function seedWishlist(){return DEFAULT_WISHLIST_IDS.map(id=>cloneProduct(productById(id))).filter(Boolean)}
+function seedCommunity(){return [
+ {id:uid(),author:'Braxton',type:'combo',title:'Warm Vanilla Weekend Stack',content:'EOS Vanilla Cashmere → Palmer\'s Tahitian Vanilla Oil → Yara Oil → Sweet on the Outside → Khamrah. This is the kind of routine that gets remembered.',likes:24,saved:11,comments:[{author:'Samia',text:'That layering order makes sense 👌'}],tags:['gourmand','date night'],timestamp:Date.now()-86400000*2},
+ {id:uid(),author:'Nia',type:'review',title:'St. Barts for hot weather',content:'Super easy reach. Light, breezy, and way better layered over a coconut oil base than by itself.',likes:18,saved:7,comments:[],tags:['summer','fresh'],timestamp:Date.now()-86400000*4},
+ {id:uid(),author:'Miles',type:'recommendation',title:'Best body oils to extend fragrance',content:'Vanilla oils and cocoa butter oils are secret weapons when your spray disappears too quickly.',likes:15,saved:5,comments:[],tags:['education','layering'],timestamp:Date.now()-86400000*6}
+]}
+function seedJournal(collection){
+ const by=id=>collection.find(p=>p.id===id);
+ const k=by('khamrah'),sb=by('st-barts');
+ return [
+  {id:uid(),date:today(),fragranceId:k?k.id:'khamrah',comboId:null,occasion:'date night',weather:'Cool evening',longevity:9,compliments:3,notes:'Warm amber vanilla trail. Felt expensive.'},
+  {id:uid(),date:new Date(Date.now()-86400000*3).toISOString().slice(0,10),fragranceId:sb?sb.id:'st-barts',comboId:null,occasion:'casual',weather:'Warm day',longevity:5,compliments:1,notes:'Easy fresh reach for daytime.'}
+ ]
+}
+function seedCombos(collection){
+ return [buildSavedCombo({
+   id:uid(),name:'Golden Date Night',
+   layerIds:['eos-vanilla-cashmere','tahitian-vanilla-oil','yara-oil','sweet-on-the-outside','khamrah'],
+   vibe:'romantic',seasons:['fall','winter'],occasions:['date night'],favorite:true,createdAt:Date.now()-86400000*5
+ },collection),buildSavedCombo({
+   id:uid(),name:'Clean Island Day',
+   layerIds:['cocoa-butter-oil','fakhar-lattafa','st-barts'],
+   vibe:'fresh',seasons:['spring','summer'],occasions:['casual','travel'],favorite:false,createdAt:Date.now()-86400000*2
+ },collection)].filter(Boolean)
+}
+function baseData(){
+  const collection=seedCollection();
+  const combos=seedCombos(collection);
+  return {
+    version:9,
+    user:{name:'Braxton',onboarded:true,theme:'dark',bio:'Mechanical engineering major, athlete, and fragrance layering enthusiast.',signatureProductId:'khamrah',signatureComboId:combos[0]?.id||null,privacy:{publicProfile:false},scentPrefs:['warm']},
+    collection,combos,wishlist:seedWishlist(),journal:seedJournal(collection),community:seedCommunity(),
+    settings:{theme:'dark',privacy:{publicProfile:false}},
+    ui:{collectionView:'closet',collectionFilter:'all'}
+  }
+}
+function loadData(){
+  let raw=null, keyFound=null;
+  for(const key of LEGACY_KEYS){ try{ const val=localStorage.getItem(key); if(val){ raw=JSON.parse(val); keyFound=key; break; } }catch(e){} }
+  let data=raw||baseData();
+  data=migrateData(data,keyFound);
+  saveData(data);
+  return data;
+}
+function saveData(data){ localStorage.setItem(STORE_KEY, JSON.stringify(data)); }
+function migrateData(data,keyFound){
+  const fresh=baseData();
+  const out={...fresh, ...(data||{})};
+  out.version=9;
+  out.user={...fresh.user,...(data.user||{})};
+  out.settings={theme:(data.settings&&data.settings.theme)||out.user.theme||'dark',privacy:{publicProfile:((data.settings&&data.settings.privacy&&data.settings.privacy.publicProfile)||false)}};
+  if(!out.user.scentPrefs) out.user.scentPrefs=['warm'];
+  if(!Array.isArray(out.collection) || !out.collection.length){ out.collection=seedCollection(); }
+  out.collection = normalizeArrayProducts(out.collection);
+  const existingNames=new Set(out.collection.map(p=>normalizeName(p.displayName||(`${p.brand} ${p.name}`))));
+  for(const seed of seedCollection()){
+    const key=normalizeName(seed.displayName||(`${seed.brand} ${seed.name}`));
+    if(!existingNames.has(key)){ out.collection.push(seed); existingNames.add(key); }
+  }
+  out.wishlist=normalizeArrayProducts(Array.isArray(out.wishlist)&&out.wishlist.length?out.wishlist:seedWishlist(), false);
+  out.community=Array.isArray(out.community)&&out.community.length?out.community:seedCommunity();
+  out.journal=Array.isArray(out.journal)?out.journal:seedJournal(out.collection);
+  out.combos=Array.isArray(out.combos)?out.combos.map(c=>normalizeCombo(c,out.collection)).filter(Boolean):seedCombos(out.collection);
+  if(!out.combos.length) out.combos=seedCombos(out.collection);
+  if(!out.user.name) out.user.name='Braxton';
+  if(!out.user.signatureProductId) out.user.signatureProductId='khamrah';
+  if(!out.user.signatureComboId && out.combos[0]) out.user.signatureComboId=out.combos[0].id;
+  out.user.onboarded = out.user.onboarded !== false;
+  return out;
+}
+function normalizeArrayProducts(list, markCollection=true){
+  const seen=new Set();
+  return list.map(item=>normalizeProduct(item, markCollection)).filter(p=>{
+    const key=normalizeName(p.displayName||(`${p.brand} ${p.name}`));
+    if(seen.has(key)) return false; seen.add(key); return true;
+  });
+}
+function normalizeProduct(item, markCollection=true){
+  const q=resolveCatalogMatch(item.displayName || `${item.brand||''} ${item.name||''}`.trim()) || resolveCatalogMatch(item.name||'');
+  let p=q?cloneProduct(q):createProduct(item||{});
+  p={...p,...item};
+  p= createProduct(p);
+  if(markCollection) p.inCollection=true;
+  return p;
+}
+function normalizeCombo(combo, collection){
+  if(!combo) return null;
+  if(Array.isArray(combo.layers)&&!combo.layerIds) combo.layerIds=combo.layers.map(l=>typeof l==='string'?l:l.id);
+  if(!combo.layerIds||!combo.layerIds.length) return null;
+  return buildSavedCombo(combo, collection);
+}
+function normalizeName(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(); }
+function toast(msg, ms=2400){ const t=document.getElementById('toast'); t.innerHTML=msg; t.classList.add('show'); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove('show'), ms); }
+
+/* === SCORE RING V10.1 — Mathematically centered SVG === */
+function ring(score,size='md',family='amber',label=''){
+  const sizes={sm:{s:44,st:3.5,fs:12},md:{s:58,st:4,fs:15},lg:{s:76,st:4.5,fs:18}};
+  const cfg=sizes[size]||sizes.md;
+  const s=cfg.s, st=cfg.st, fs=cfg.fs;
+  const r=(s-st*2)/2;
+  const c=2*Math.PI*r;
+  const off=c*(1-Math.min(score,100)/100);
+  const cx=s/2, cy=s/2;
+  const col=familyColor(family);
+  return `<div class="score-ring" style="width:${s}px;height:${s}px${label?';margin-bottom:16px':''}"><svg viewBox="0 0 ${s} ${s}" width="${s}" height="${s}"><circle class="ring-bg" cx="${cx}" cy="${cy}" r="${r}" stroke-width="${st}"/><circle class="ring-fg" cx="${cx}" cy="${cy}" r="${r}" stroke-width="${st}" stroke="${col}" stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 ${cx} ${cy})"/><text class="ring-val" x="${cx}" y="${cy}" style="font-size:${fs}px;fill:${col}">${Math.round(score)}</text></svg>${label?`<span class="ring-label">${esc(label)}</span>`:''}</div>`;
+}
+
+function noteChips(notes, limit=6){ const arr=notesArray({notes}); return `<div class="note-chips">${arr.slice(0,limit).map(n=>`<span class="note-chip">${esc(n)}</span>`).join('')}</div>`; }
+function productScore(p){ return Math.round(((p.longevity*2)+(p.projection*2)+p.complimentsScore/10+p.layeringFriendliness/10+p.uniquenessScore/20)/6*10); }
+function productGradient(p){ const c1=familyColor(p.family); return `--liq1:${hexToRgba(c1,.38)};--liq2:${p.family==='gourmand'?'rgba(212,165,116,.28)':'rgba(122,72,114,.32)'};--glow:${hexToRgba(c1,.35)};`; }
+function hexToRgba(hex,a){ hex=hex.replace('#',''); if(hex.length===3) hex=hex.split('').map(x=>x+x).join(''); const n=parseInt(hex,16); return `rgba(${(n>>16)&255},${(n>>8)&255},${n&255},${a})`; }
+function bottleArt(p, small=false){ return `<div class="bottle-family-backdrop" style="--glow:${hexToRgba(familyColor(p.family),.26)}"></div><div class="bottle-art" style="${productGradient(p)};width:${small?54:94}px;height:${small?72:126}px"><div class="bottle-shine"></div><div class="bottle-mono">${esc(mono(p.brand,p.name))}</div></div>`; }
+function badge(text,style=''){ return `<span class="badge" style="${style}">${esc(text)}</span>` }
+function familyPill(p){ return `<span class="family-pill" style="color:${familyColor(p.family)};border-color:${hexToRgba(familyColor(p.family),.28)}">${FAMILY_EMOJI[p.family]||'✦'} ${esc(p.family)}</span>` }
+function typeBadge(p){ return `<span class="type-badge">${PRODUCT_TYPES[p.productType]?.icon||'✦'} ${esc(productTypeLabel(p.productType))}</span>` }
+function compareReason(source,target,mode){
+  const overlaps=notesArray(source).filter(n=>notesArray(target).map(x=>x.toLowerCase()).includes(n.toLowerCase()));
+  const sameFamily=source.family===target.family;
+  const freshDelta=Math.abs(source.freshness-target.freshness);
+  const sweetDelta=Math.abs(source.sweetness-target.sweetness);
+  if(mode==='similar') return [sameFamily?`Both live in the ${source.family} lane.`:`They share a ${target.family}/${source.family} vibe.`, overlaps.length?`Shared note DNA: ${overlaps.slice(0,3).join(', ')}.`:`Performance and vibe line up closely.`, `Freshness gap ${freshDelta}, sweetness gap ${sweetDelta}.`];
+  return [target.applicationOrder<source.applicationOrder?`${productTypeLabel(target.productType)} sets the base before ${productTypeLabel(source.productType)}.`:`${productTypeLabel(target.productType)} lifts the finish of ${source.name}.`, overlaps.length?`Theme bridge: ${overlaps.slice(0,3).join(', ')}.`:`Contrast is controlled instead of clashing.`, `${getCompat(source.family,target.family)}% family harmony keeps the routine coherent.`];
+}
+function similarityScore(a,b){ let s=0; if(a.family===b.family) s+=32; else s+=Math.round(getCompat(a.family,b.family)/5); s+=Math.max(0, 12-Math.abs(a.sweetness-b.sweetness)*2); s+=Math.max(0, 12-Math.abs(a.freshness-b.freshness)*2); s+=Math.max(0, 10-Math.abs(a.longevity-b.longevity)*2); s+=(a.occasions||[]).filter(o=>(b.occasions||[]).includes(o)).length*3; return Math.max(20, Math.min(99, s)); }
+function complementScore(a,b){ let s=getCompat(a.family,b.family); if(a.productType!==b.productType) s+=6; if(b.applicationOrder<a.applicationOrder) s+=8; if(Math.abs(a.sweetness-b.sweetness)<=4) s+=6; if(Math.abs(a.freshness-b.freshness)<=4) s+=6; return Math.max(25, Math.min(99, s)); }
+function findSimilar(source, pool, limit=6){ return pool.filter(p=>p.id!==source.id).map(p=>({...p,_score:similarityScore(source,p),_reason:compareReason(source,p,'similar')[0]})).sort((a,b)=>b._score-a._score).slice(0,limit); }
+function findComplements(source, pool, limit=6){ return pool.filter(p=>p.id!==source.id).map(p=>({...p,_score:complementScore(source,p),_reason:compareReason(source,p,'complement')[0]})).sort((a,b)=>b._score-a._score).slice(0,limit); }
+function routineScore(layers){ if(layers.length<2) return Math.round(productScore(layers[0]||{longevity:5,projection:5,complimentsScore:50,layeringFriendliness:50,uniquenessScore:50})); let total=0,count=0; layers.forEach((a,i)=>layers.slice(i+1).forEach(b=>{ total+=getCompat(a.family,b.family)+ (Math.abs(a.sweetness-b.sweetness)<=5?5:0)+(Math.abs(a.freshness-b.freshness)<=5?5:0); count++; })); return Math.min(98, Math.round(total/count)); }
+function applicationOrdered(layers){ return [...layers].sort((a,b)=>a.applicationOrder-b.applicationOrder); }
+function avg(nums){ return nums.length? nums.reduce((a,b)=>a+b,0)/nums.length : 0; }
+function inferVibe(layers){ const avgSweet=avg(layers.map(p=>p.sweetness)), avgFresh=avg(layers.map(p=>p.freshness)); if(avgSweet>=7) return 'sweet'; if(avgFresh>=7) return 'fresh'; if(layers.some(p=>p.family==='amber'||p.family==='oriental')) return 'romantic'; if(layers.some(p=>p.family==='woody')) return 'elegant'; return 'clean'; }
+
+/* === COMBO INTELLIGENCE V10.1 === */
+function comboWarnings(layers){
+  const warns=[];
+  const avgSweet=avg(layers.map(p=>p.sweetness));
+  const avgProj=avg(layers.map(p=>p.projection));
+  const families=layers.map(p=>p.family);
+  const uniqueFamilies=new Set(families);
+  if(avgSweet>=7.5) warns.push({type:'sweet',text:'Very sweet — may be cloying in warm weather'});
+  if(avgProj>=7) warns.push({type:'loud',text:'High projection stack — may overwhelm close quarters'});
+  if(uniqueFamilies.size===1 && layers.length>=3) warns.push({type:'redundant',text:'All same family — consider contrast for depth'});
+  if(layers.length>=5) warns.push({type:'overlayer',text:`${layers.length} layers is ambitious — test timing carefully`});
+  return warns;
+}
+function smartComboName(layers, vibe){
+  const lead=layers[layers.length-1];
+  const base=layers[0];
+  const nameOptions=[
+    vibe==='sweet'?`${lead.name} Sugar Stack`:null,
+    vibe==='fresh'?`Clean ${lead.name} Routine`:null,
+    vibe==='romantic'?`${lead.name} After Dark`:null,
+    vibe==='bold'?`${lead.name} Statement`:null,
+    layers.length===2?`${base.name} × ${lead.name}`:null,
+    `${cap(vibe)} ${lead.name} Routine`
+  ];
+  return nameOptions.find(Boolean)||'Untitled Routine';
+}
+
+function buildRoutine(layers, meta={}){
+  const ordered=applicationOrdered(layers);
+  const score=routineScore(ordered);
+  const colors=[familyColor(ordered[0]?.family||'amber'), familyColor(ordered[ordered.length-1]?.family||'woody')];
+  const notes=[...new Set(ordered.flatMap(notesArray))].slice(0,5);
+  const vibe=meta.vibe || inferVibe(ordered);
+  const seasons=[...new Set(ordered.flatMap(p=>p.seasons||[]))].slice(0,4);
+  const occasions=[...new Set(ordered.flatMap(p=>p.occasions||[]))].slice(0,4);
+  const guidance=ordered.map((p,i)=>`${i+1}. ${productTypeLabel(p.productType)} — ${p.displayName}`);
+  const waitTiming=ordered.map((p,i)=> i===ordered.length-1? 'Finish with final fragrance.': `${30 + i*15}s before next layer`).join(' · ');
+  const warnings=comboWarnings(ordered);
+  const reasoning=[
+    `${ordered[0] ? productTypeLabel(ordered[0].productType) : 'Base'} opens the routine, while ${ordered[ordered.length-1]?.name||'the finish'} carries projection.`,
+    `Family harmony averages ${score} with ${notes.slice(0,3).join(', ')} acting as bridges.`,
+    `${cap(vibe)} is the dominant mood, leaning ${score>=82?'cohesive':'creative'} rather than chaotic.`
+  ];
+  return {id:meta.id||uid(),name:meta.name||smartComboName(ordered,vibe),layerIds:ordered.map(p=>p.id),score,vibe,seasons,occasions,colors,notes,waitTiming,guidance,reasoning,warnings,favorite:!!meta.favorite,createdAt:meta.createdAt||Date.now(),updatedAt:Date.now(),signature:!!meta.signature};
+}
+function buildSavedCombo(combo, collection){
+  const layers=(combo.layerIds||[]).map(id=>collection.find(p=>p.id===id)||productById(id)).filter(Boolean);
+  if(!layers.length) return null;
+  const routine=buildRoutine(layers, combo);
+  routine.variantOf=combo.variantOf||null;
+  routine.duplicateKey=layers.map(p=>p.id).sort().join('|');
+  routine.source='saved';
+  return routine;
+}
+function featuredCollectionSummary(collection){
+  const warm=collection.filter(p=>['gourmand','amber','oriental'].includes(p.family));
+  const fresh=collection.filter(p=>p.freshness>=7 || ['fresh','citrus','aquatic'].includes(p.family));
+  return {collection,warm,fresh};
+}
+function resolveCatalogMatch(query){ return smartSearch(query, 1)[0]||null; }
+function smartSearch(query, limit=8){
+  const q=normalizeName(query); if(!q) return [];
+  const words=q.split(' ').filter(Boolean);
+  return CATALOG.map(p=>{
+    let s=0; const text=p.searchText;
+    if(text===q) s+=120; if(text.includes(q)) s+=80;
+    words.forEach(w=>{ if(text.includes(w)) s+=8+w.length*2; });
+    const dn=normalizeName(p.displayName); const brand=normalizeName(p.brand); const name=normalizeName(p.name);
+    if(lev(q,dn)<=2) s+=50; if(lev(q,name)<=2) s+=44; if(lev(q,brand)<=2) s+=24;
+    if(words.some(w=>['vanilla','amber','sweet','fresh','clean','woody','citrus'].includes(w))){
+      if(words.includes('vanilla') && notesArray(p).join(' ').toLowerCase().includes('vanilla')) s+=16;
+      if(words.includes('fresh') && p.freshness>=7) s+=12;
+      if(words.includes('sweet') && p.sweetness>=7) s+=12;
+      if(words.includes('woody') && p.family==='woody') s+=14;
+      if(words.includes('amber') && (p.family==='amber'||p.family==='oriental')) s+=14;
+    }
+    s += p.popularityScore/15;
+    return {...p,_score:s,confidence:s>110?'high':s>70?'medium':'low'};
+  }).filter(p=>p._score>20).sort((a,b)=>b._score-a._score).slice(0,limit);
+}
+function lev(a,b){ a=String(a||''); b=String(b||''); const m=[]; for(let i=0;i<=b.length;i++){m[i]=[i]} for(let j=0;j<=a.length;j++) m[0][j]=j; for(let i=1;i<=b.length;i++){for(let j=1;j<=a.length;j++){m[i][j]=b.charAt(i-1)===a.charAt(j-1)?m[i-1][j-1]:Math.min(m[i-1][j-1]+1,m[i][j-1]+1,m[i-1][j]+1)}} return m[b.length][a.length]; }
+
+/* === COLLECTION INTELLIGENCE V10.1 === */
+function collectionHealthScore(collection){
+  let score=0, total=0;
+  // Family diversity (max 25)
+  const fams=new Set(collection.map(p=>p.family)); score+=Math.min(25, fams.size*5); total+=25;
+  // Product type diversity (max 20)
+  const types=new Set(collection.map(p=>p.productType)); score+=Math.min(20, types.size*4); total+=20;
+  // Season coverage (max 20)
+  const seas=new Set(collection.flatMap(p=>p.seasons||[])); score+=seas.size*5; total+=20;
+  // Occasion coverage (max 20)
+  const occs=new Set(collection.flatMap(p=>p.occasions||[])); score+=Math.min(20, occs.size*3); total+=20;
+  // Layering readiness (max 15)
+  const hasAnchor=collection.some(p=>p.layeringRole==='anchor');
+  const hasBooster=collection.some(p=>p.layeringRole==='booster');
+  const hasSoftener=collection.some(p=>p.layeringRole==='softener');
+  const hasProjection=collection.some(p=>p.layeringRole==='projection');
+  score+=(hasAnchor?4:0)+(hasBooster?4:0)+(hasSoftener?3:0)+(hasProjection?4:0); total+=15;
+  return Math.min(100, Math.round(score/total*100));
+}
+function collectionGaps(collection){
+  const gaps=[];
+  const types=new Set(collection.map(p=>p.productType));
+  if(!types.has('body_oil')&&!types.has('body_cream')&&!types.has('lotion')) gaps.push({label:'No base layers',tip:'Add a body cream, lotion, or body oil for longer-lasting routines.',icon:'🧴'});
+  if(!types.has('fragrance_oil')&&!types.has('roll_on_oil')) gaps.push({label:'No fragrance oils',tip:'Oils reinforce your scent identity and extend wear time.',icon:'🪔'});
+  const seas=new Set(collection.flatMap(p=>p.seasons||[]));
+  if(!seas.has('summer')) gaps.push({label:'Weak summer rotation',tip:'Consider adding a fresh or citrus option for warm weather.',icon:'☀️'});
+  if(!seas.has('winter')) gaps.push({label:'No winter-heavy scent',tip:'A warm amber or oriental fragrance would round out cold weather.',icon:'❄️'});
+  const freshCount=collection.filter(p=>p.freshness>=7).length;
+  if(freshCount<2) gaps.push({label:'Limited fresh options',tip:'Your wardrobe leans warm — one more fresh scent adds versatility.',icon:'🌿'});
+  const occs=new Set(collection.flatMap(p=>p.occasions||[]));
+  if(!occs.has('office')) gaps.push({label:'No dedicated office scent',tip:'A moderate-projection fresh or woody fragrance works best for professional settings.',icon:'💼'});
+  return gaps;
+}
+function familyDistribution(collection){
+  const counts={};
+  collection.forEach(p=>counts[p.family]=(counts[p.family]||0)+1);
+  const total=collection.length||1;
+  return Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([f,n])=>({family:f,count:n,pct:Math.round(n/total*100)}));
+}
+
+/* ============ APP ============ */
+const APP={
+  data:loadData(),
+  currentPage:'home',
+  collectionView:'closet',
+  collectionFilter:'all',
+  collectionSearch:'',
+  storeQuery:'',
+  layerTab:'ideas',
+  selectedLayers:[],
+  pendingCombo:null,
+  journalTab:'feed',
+  communityFilter:'all',
+  _studioRole:'all',
+  init(){
+    document.documentElement.setAttribute('data-theme', this.data.settings.theme||'dark');
+    // Premium onboarding check
+    if(!this.data.user.onboarded){
+      document.getElementById('onboarding').style.display='flex';
+      document.getElementById('app-layout').style.display='none';
+    } else {
+      document.getElementById('onboarding').style.display='none';
+      document.getElementById('app-layout').style.display='flex';
+    }
+    window.APP=this; window.NAV=this.nav; window.closeModal=this.closeModal.bind(this);
+    this.bindGlobal();
+    if(this.data.user.onboarded) this.go('home');
+  },
+  save(){ saveData(this.data); },
+  update(fn){ fn(this.data); this.save(); },
+  bindGlobal(){ document.addEventListener('keydown',e=>{ if(e.key==='Escape') this.closeModal(); }); },
+  nav:{
+    go:(page)=>APP.go(page),
+    toggleMore(){document.getElementById('more-menu').style.display='flex';},
+    closeMore(e){ if(!e||e.target.id==='more-menu') document.getElementById('more-menu').style.display='none'; }
+  },
+  go(page){ this.currentPage=page; document.querySelectorAll('.page').forEach(p=>p.classList.remove('active')); document.getElementById(`page-${page}`).classList.add('active'); document.querySelectorAll('.nav-item,.nav-tab').forEach(x=>x.classList.toggle('active',x.dataset.page===page)); if(page!=='more') this.nav.closeMore(); this.renderPage(page); window.scrollTo({top:0,behavior:'smooth'}); },
+  renderPage(page){ ({home:()=>this.renderHome(),collection:()=>this.renderCollectionPage(),layering:()=>this.renderLayeringPage(),profile:()=>this.renderProfilePage(),wishlist:()=>this.renderWishlistPage(),journal:()=>this.renderJournalPage(),community:()=>this.renderCommunityPage(),education:()=>this.renderEducationPage(),settings:()=>this.renderSettingsPage()})[page]?.(); },
+  pageHeader(title,sub,actions=''){ return `<div class="page-header flex-between"><div><h1>${esc(title)}</h1><p>${sub}</p></div>${actions}</div>`; },
+
+  /* === HOME V10.1 — Concierge Intelligence === */
+  renderHome(){
+    const d=this.data, coll=d.collection;
+    const season=getSeason(); const h=new Date().getHours();
+    const signature=coll.find(p=>p.id===d.user.signatureProductId)||coll[0];
+    const sigCombo=d.combos.find(c=>c.id===d.user.signatureComboId)||d.combos[0];
+    const wardrobe=this.wardrobeSummary();
+    const tonight=this.generateInstantIdeas().slice(0,4);
+    const spotlight=this.recommendedForCollection(6);
+    const wearNow=this.wearThisNow();
+    const complimentGetter=this.bestComplimentGetter();
+    const neglected=this.neglectedProducts();
+    const freshPicks=['fakhar-lattafa','st-barts','st-kitts','terre-legend','midnight-fresh'].map(id=>productById(id)).filter(Boolean);
+    const gaps=collectionGaps(coll);
+    const health=collectionHealthScore(coll);
+    const topFams=this.topFamilies();
+
+    const html=`
+      <div class="hero-shell mb-24">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-kicker">Your fragrance concierge</div>
+            <div class="hero-title">${esc(this.greeting())}</div>
+            <div class="hero-copy">${this.intelligentGreeting(season,h,coll)}</div>
+            <div class="hero-actions">
+              <button class="btn btn-p" onclick="APP.go('layering')">Build a routine</button>
+              <button class="btn btn-g" onclick="APP.openSmartAdd('collection')">Smart add</button>
+            </div>
+            <div class="tag-stack">
+              ${badge(topFams[0]?topFams[0][0]+' dominant':'Balanced','color:var(--a);border-color:rgba(201,148,74,.25);background:rgba(201,148,74,.12)')}
+              ${badge('Layering heavy')}
+              ${badge(season+' ready')}
+            </div>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat"><div class="num">${coll.length}</div><div class="lab">Products owned</div></div>
+            <div class="hero-stat"><div class="num">${d.combos.length}</div><div class="lab">Saved routines</div></div>
+            <div class="hero-stat"><div class="num">${health}%</div><div class="lab">Wardrobe health</div></div>
+            <div class="hero-stat"><div class="num">${signature?esc(signature.name):'—'}</div><div class="lab">Signature scent</div></div>
+          </div>
+        </div>
+      </div>
+      ${this.homeIntelRow(wearNow,complimentGetter,neglected)}
+      <div class="grid-2 mb-24">
+        <div class="card">
+          <div class="flex-between" style="margin-bottom:10px"><div><div class="kicker-line">Signature scent</div><h2 style="font-size:1.15rem">${signature?esc(signature.name):'Set yours'}</h2></div>${signature?ring(productScore(signature),'sm',signature.family):''}</div>
+          ${signature?`<div class="product-sub">${esc(signature.brand)} · ${esc(productTypeLabel(signature.productType))}</div>${noteChips(signature.notes,4)}<div class="product-actions"><button class="btn btn-g btn-s" onclick="APP.openDetail('${signature.id}')">View</button><button class="btn btn-g btn-s" onclick="APP.pickSignatureProduct()">Change</button></div>`:''}
+        </div>
+        <div class="card">
+          <div class="flex-between" style="margin-bottom:10px"><div><div class="kicker-line">Signature routine</div><h2 style="font-size:1.15rem">${sigCombo?esc(sigCombo.name):'None yet'}</h2></div>${sigCombo?ring(sigCombo.score,'sm','amber'):''}</div>
+          ${sigCombo?`<div class="combo-line">${sigCombo.layerIds.slice(0,4).map((id,i)=>`${i?'<span class="combo-arrow">→</span>':''}<span class="combo-node">${esc((productById(id)||{}).name||id)}</span>`).join('')}</div><div class="product-actions"><button class="btn btn-g btn-s" onclick="APP.openComboDetail('${sigCombo.id}')">Open</button><button class="btn btn-g btn-s" onclick="APP.go('layering')">Build</button></div>`:''}
+        </div>
+      </div>
+      ${tonight.length?this.sectionBlock('Best combo for tonight','Generated from your actual wardrobe', `<div class="store-row">${tonight.map(idea=>this.instantIdeaCard(idea)).join('')}</div>`):''}
+      ${this.sectionBlock('Collection spotlight','Your highest-scoring bottles', `<div class="store-row">${coll.slice().sort((a,b)=>productScore(b)-productScore(a)).slice(0,7).map(p=>this.productCard(p,'collection')).join('')}</div>`) }
+      ${this.sectionBlock('Fresh daytime reset','Your warm-heavy collection still has clean options', `<div class="store-row">${freshPicks.map(p=>this.productCard(p,'collection')).join('')}</div>`) }
+      ${gaps.length?`<div class="section-head"><div><div class="eyebrow">Wardrobe intelligence</div><h2>Your collection gaps</h2></div></div><div class="grid-2 mb-24">${gaps.slice(0,4).map(g=>`<div class="intel-card"><div class="intel-label">${g.icon} Gap detected</div><h3>${esc(g.label)}</h3><div class="intel-sub">${esc(g.tip)}</div></div>`).join('')}</div>`:''}
+      ${spotlight.length?this.sectionBlock('Suggested next pickups','Based on your taste profile and gaps', `<div class="store-row">${spotlight.map(p=>this.productCard(p,'store')).join('')}</div>`):''}`;
+    document.getElementById('page-home').innerHTML=html;
+  },
+  greeting(){ const h=new Date().getHours(); const n=this.data.user.name||'Braxton'; return h<6?`Late night, ${n}`:h<12?`Good morning, ${n}`:h<17?`Good afternoon, ${n}`:h<21?`Good evening, ${n}`:`Night mode, ${n}`; },
+  intelligentGreeting(season,h,coll){
+    const warm=coll.filter(p=>['gourmand','amber','oriental'].includes(p.family)).length;
+    const fresh=coll.filter(p=>p.freshness>=7).length;
+    const warmPct=Math.round(warm/coll.length*100);
+    if(h>=6&&h<12) return `Your wardrobe is ${warmPct}% warm — ${season==='summer'?'lean into your fresh picks today':'a cozy morning pick sets the tone'}. ${fresh} clean options available for daytime.`;
+    if(h>=17&&h<21) return `Evening energy. Your ${warm} warm bottles are strongest for tonight — layer an oil base for extra longevity and compliments.`;
+    if(h>=21) return `Late-night mode. Date-night stacks with amber and gourmand notes perform best at this hour. Your routine library has ${this.data.combos.length} ready.`;
+    return `${coll.length} products, ${this.data.combos.length} routines. Your wardrobe leans warm vanilla and amber with reliable fresh backups for daytime.`;
+  },
+  wearThisNow(){
+    const h=new Date().getHours(), season=getSeason(), coll=this.data.collection;
+    let pool=coll;
+    if(h>=6&&h<17) pool=coll.filter(p=>p.freshness>=5||(p.occasions||[]).some(o=>['office','casual','everyday'].includes(o)));
+    else pool=coll.filter(p=>p.sweetness>=5||(p.occasions||[]).some(o=>['date night','nightlife'].includes(o)));
+    pool=pool.filter(p=>(p.seasons||[]).includes(season)||(p.seasons||[]).length===0);
+    return pool.sort((a,b)=>productScore(b)-productScore(a))[0]||coll[0];
+  },
+  bestComplimentGetter(){ return [...this.data.collection].sort((a,b)=>b.complimentsScore-a.complimentsScore)[0]; },
+  neglectedProducts(){
+    const journalIds=new Set(this.data.journal.map(j=>j.fragranceId));
+    return this.data.collection.filter(p=>!journalIds.has(p.id)).sort((a,b)=>productScore(b)-productScore(a)).slice(0,3);
+  },
+  homeIntelRow(wearNow,compliment,neglected){
+    return `<div class="grid-2 mb-24">
+      ${wearNow?`<div class="intel-card"><div class="intel-label">🎯 Wear this now</div><h3>${esc(wearNow.name)}</h3><div class="intel-sub">${esc(wearNow.brand)} · Best pick for right now based on time, season, and your wardrobe profile.</div><div class="intel-action"><button class="btn btn-g btn-s" onclick="APP.openDetail('${wearNow.id}')">View</button></div></div>`:''}
+      ${compliment?`<div class="intel-card"><div class="intel-label">💬 Top compliment getter</div><h3>${esc(compliment.name)}</h3><div class="intel-sub">Compliment score: ${compliment.complimentsScore}. ${esc(compliment.brand)} · ${esc(productTypeLabel(compliment.productType))}</div><div class="intel-action"><button class="btn btn-g btn-s" onclick="APP.openDetail('${compliment.id}')">View</button></div></div>`:''}
+      ${neglected.length?`<div class="intel-card"><div class="intel-label">⏰ Haven't worn in a while</div><h3>${esc(neglected.map(p=>p.name).join(', '))}</h3><div class="intel-sub">These bottles haven't appeared in your journal yet — give them a rotation.</div></div>`:''}
+      <div class="intel-card"><div class="intel-label">📊 Strongest category</div><h3>${esc(cap(this.topFamilies()[0]?.[0]||'warm'))} (${this.topFamilies()[0]?.[1]||0} products)</h3><div class="intel-sub">Your collection is built around this family. It defines your scent identity.</div></div>
+    </div>`;
+  },
+
+  sectionBlock(title,sub,body,extra=''){ return `<div class="section-head"><div><div class="eyebrow">${sub}</div><h2>${title}</h2></div><div class="scroll-hint">Scroll →</div></div>${body}${extra}`; },
+  wardrobeSummary(){
+    const slots={office:false,gym:false,'date night':false,casual:false,formal:false,travel:false,everyday:false,spring:false,summer:false,fall:false,winter:false};
+    this.data.collection.forEach(p=>{ (p.occasions||[]).forEach(o=>{ if(slots.hasOwnProperty(o)) slots[o]=true; }); (p.seasons||[]).forEach(s=>{ if(slots.hasOwnProperty(s)) slots[s]=true; }); });
+    const total=Object.keys(slots).length; const filled=Object.values(slots).filter(Boolean).length; return {slots,total,filled,pct:Math.round(filled/total*100)};
+  },
+  productCard(p,mode='store',context={}){
+    const inCollection=this.data.collection.some(x=>x.id===p.id), inWishlist=this.data.wishlist.some(x=>x.id===p.id);
+    return `<div class="${mode==='store'?'store-card':'fragrance-card-v9'} fam-${esc(p.family)}" onclick="APP.openDetail('${p.id}'${context.source?`, '${context.source}', '${context.mode||''}'`:''})">
+      <div class="card-hero" style="background:linear-gradient(180deg, ${hexToRgba(familyColor(p.family),.16)}, transparent 68%)">
+        <div class="product-meta"><div>${familyPill(p)}</div>${ring(productScore(p),'sm',p.family)}</div>
+        ${bottleArt(p)}
+      </div>
+      <div class="card-bottom">
+        <div class="product-brand">${esc(p.brand)}</div>
+        <div class="product-name">${esc(p.name)}</div>
+        <div class="product-sub">${esc(productTypeLabel(p.productType))}${p.concentration?` · ${esc(p.concentration)}`:''}</div>
+        ${noteChips(p.notes,3)}
+        <div class="product-actions">
+          <span class="price-pill">$${esc(p.price||0)}</span>
+          ${typeBadge(p)}
+        </div>
+        <div class="product-actions">
+          <button class="btn btn-g btn-s" onclick="event.stopPropagation();APP.openDetail('${p.id}')">View</button>
+          ${inCollection?`<button class="btn btn-g btn-s" onclick="event.stopPropagation();APP.go('collection')">Owned</button>`:`<button class="btn btn-g btn-s" onclick="event.stopPropagation();APP.addToCollection('${p.id}')">Add</button>`}
+          ${inWishlist?`<button class="btn btn-g btn-s" onclick="event.stopPropagation();APP.removeWishlist('${p.id}')">Saved</button>`:`<button class="btn btn-p btn-s" onclick="event.stopPropagation();APP.addToWishlist('${p.id}')">Wishlist</button>`}
+        </div>
+      </div>
+    </div>`;
+  },
+
+  /* === COLLECTION PAGE === */
+  renderCollectionPage(){
+    const d=this.data;
+    const html=`${this.pageHeader('Collection', `${d.collection.length} owned products`, `<div style="display:flex;gap:8px;align-items:center"><div class="view-toggle"><button class="${this.collectionView==='closet'?'active':''}" onclick="APP.setCollectionView('closet')">Closet</button><button class="${this.collectionView==='cards'?'active':''}" onclick="APP.setCollectionView('cards')">Cards</button></div><button class="btn btn-p btn-s" onclick="APP.openSmartAdd('collection')">+ Add</button></div>`)}
+      <div class="store-toolbar">
+        <div class="store-search-input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg><input value="${esc(this.collectionSearch)}" oninput="APP.collectionSearch=this.value.toLowerCase();APP.renderCollectionPage()" placeholder="Search brand, product, note, vibe"></div>
+        <button class="btn btn-g btn-s" onclick="APP.openSmartAdd('collection')">AI search</button>
+        <button class="btn btn-g btn-s" onclick="APP.pickSignatureProduct()">Signature</button>
+      </div>
+      <div class="filter-group mb-16">${['all','favorites','fragrance','body_mist','body_spray','body_oil','lotion','body_cream','fragrance_oil','roll_on_oil','gourmand','fresh','amber','woody'].map(f=>`<button class="chip ${this.collectionFilter===f?'selected':''}" onclick="APP.collectionFilter='${f}';APP.renderCollectionPage()">${esc(f.replace(/_/g,' '))}</button>`).join('')}</div>
+      ${this.renderCollectionBody()}`;
+    document.getElementById('page-collection').innerHTML=html;
+  },
+  setCollectionView(v){ this.collectionView=v; this.renderCollectionPage(); },
+  filteredCollection(){
+    let list=[...this.data.collection];
+    if(this.collectionFilter==='favorites') list=list.filter(p=>p.favorite);
+    else if(FAMILIES.includes(this.collectionFilter)) list=list.filter(p=>p.family===this.collectionFilter);
+    else if(this.collectionFilter!=='all') list=list.filter(p=>p.productType===this.collectionFilter);
+    if(this.collectionSearch){ const q=this.collectionSearch; list=list.filter(p=>p.searchText.includes(q) || notesArray(p).join(' ').toLowerCase().includes(q)); }
+    return list.sort((a,b)=>(b.favorite===a.favorite? productScore(b)-productScore(a) : (b.favorite?1:0)-(a.favorite?1:0)));
+  },
+  renderCollectionBody(){
+    const list=this.filteredCollection(); if(!list.length) return `<div class="card empty-state"><div class="empty-icon">✨</div><h3>Nothing matched</h3><p>Try another filter or add something new.</p></div>`;
+    if(this.collectionView==='closet') return `<div class="closet-grid stagger">${list.map(p=>`<div class="closet-card fam-${esc(p.family)}" onclick="APP.openDetail('${p.id}')"><div class="kicker-line">${esc(p.brand)}</div>${bottleArt(p,false)}<div class="product-name" style="font-size:1.05rem;text-align:center">${esc(p.name)}</div><div class="product-sub" style="text-align:center">${esc(productTypeLabel(p.productType))}</div><div style="display:flex;justify-content:center;margin-top:8px">${ring(productScore(p),'sm',p.family)}</div><div class="tag-stack" style="justify-content:center">${typeBadge(p)}${p.id===this.data.user.signatureProductId?'<span class="sig-badge">✦ Signature</span>':''}</div></div>`).join('')}</div>`;
+    return `<div class="lux-grid stagger">${list.map(p=>this.productCard(p,'collection')).join('')}</div>`;
+  },
+
+  /* === LAYERING STUDIO === */
+  renderLayeringPage(){
+    const tabs=`<div class="tab-row mb-16"><button class="tab-btn ${this.layerTab==='ideas'?'active':''}" onclick="APP.layerTab='ideas';APP.renderLayeringPage()">Instant ideas</button><button class="tab-btn ${this.layerTab==='studio'?'active':''}" onclick="APP.layerTab='studio';APP.renderLayeringPage()">Studio</button><button class="tab-btn ${this.layerTab==='saved'?'active':''}" onclick="APP.layerTab='saved';APP.renderLayeringPage()">Saved</button></div>`;
+    let body='';
+    if(this.layerTab==='ideas') body=this.renderInstantIdeasPanel();
+    if(this.layerTab==='studio') body=this.renderStudioPanel();
+    if(this.layerTab==='saved') body=this.renderSavedCombosPanel();
+    document.getElementById('page-layering').innerHTML=`${this.pageHeader('Layering Studio','Build routines that understand oils, creams, mists, and final projection')}${tabs}${body}`;
+  },
+  generateInstantIdeas(){
+    const c=this.data.collection; const by=id=>c.find(p=>p.id===id)||productById(id);
+    const ideas=[];
+    const defs=[
+      {name:'Safe vanilla stack', ids:['eos-vanilla-cashmere','tahitian-vanilla-oil','sweet-on-the-outside','yara-lattafa'], vibe:'cozy'},
+      {name:'Bold date-night stack', ids:['after-dark-cream','peco-1m-oil','vanilla-noir','khamrah'], vibe:'bold'},
+      {name:'Fresh daytime stack', ids:['cocoa-butter-oil','fakhar-lattafa','st-barts'], vibe:'fresh'},
+      {name:'Long-lasting warm routine', ids:['eos-vanilla-cashmere','tahitian-vanilla-oil','french-vanilla-oil','fireside-vanille','khamrah'], vibe:'romantic'},
+      {name:'Soft intimate routine', ids:['eos-vanilla-cashmere','yara-oil','vanilla-skin'], vibe:'soft'},
+      {name:'Statement routine', ids:['after-dark-cream','ysl-type-oil','toasted-sandalwood','terre-legend'], vibe:'elegant'}
+    ];
+    defs.forEach((d,i)=>{ const layers=d.ids.map(by).filter(Boolean); if(layers.length>=2) ideas.push(buildRoutine(layers,{name:d.name,vibe:d.vibe,id:`idea-${i}`})); });
+    return ideas;
+  },
+  instantIdeaCard(idea){
+    const layers=idea.layerIds.map(id=>this.data.collection.find(p=>p.id===id)||productById(id)).filter(Boolean);
+    const warns=idea.warnings||[];
+    return `<div class="store-card" onclick="APP.useIdea('${idea.id}')"><div class="card-hero"><div class="product-meta"><div class="family-pill" style="color:${familyColor(layers[0]?.family||'amber')}">✦ ${esc(idea.vibe)}</div>${ring(idea.score,'sm',layers[0]?.family||'amber')}</div><div style="padding-top:16px"><div class="product-name">${esc(idea.name)}</div><div class="product-sub">${layers.map(l=>esc(l.name)).join(' · ')}</div>${warns.length?`<div class="tag-stack">${warns.map(w=>`<span class="combo-warn warn-${w.type}">${esc(w.text)}</span>`).join('')}</div>`:''}</div></div><div class="card-bottom"><div class="product-sub">${esc(idea.reasoning[0])}</div><div class="product-actions"><button class="btn btn-p btn-s" onclick="event.stopPropagation();APP.useIdea('${idea.id}')">Use in studio</button><button class="btn btn-g btn-s" onclick="event.stopPropagation();APP.promptSaveRoutine('${idea.id}', true)">Save</button></div></div></div>`;
+  },
+  renderInstantIdeasPanel(){
+    const ideas=this.generateInstantIdeas();
+    return `<div class="store-row mb-16">${ideas.map(i=>this.instantIdeaCard(i)).join('')}</div><div class="card"><div class="section-head" style="margin-top:0"><div><div class="eyebrow">Layering logic</div><h2>Why these routines work</h2></div></div><div class="info-list">${['Cream/lotion first to anchor sweetness and skin scent.','Body oil next to extend wear and smooth the transition.','Fragrance oil or roll-on reinforces the theme.','Mist or body spray softens or brightens before the final fragrance.','Final fragrance sits last for projection and identity.'].map(t=>`<div class="row"><span>${t}</span></div>`).join('')}</div></div>`;
+  },
+  useIdea(id){ const idea=this.generateInstantIdeas().find(i=>i.id===id); if(!idea) return; this.selectedLayers=[...idea.layerIds]; this.layerTab='studio'; this.renderLayeringPage(); toast('Routine loaded into studio'); },
+  renderStudioPanel(){
+    const selected=this.selectedLayers.map(id=>this.data.collection.find(p=>p.id===id)||productById(id)).filter(Boolean);
+    const preview=selected.length>=2?buildRoutine(selected,{name:'Studio routine'}):null;
+    const coll=[...this.data.collection].sort((a,b)=>a.applicationOrder-b.applicationOrder || productScore(b)-productScore(a));
+    return `<div class="grid-2"><div class="card"><div class="section-head" style="margin-top:0"><div><div class="eyebrow">Build manually</div><h2>Choose your layers</h2></div></div><div class="filter-group mb-12">${['all','anchor','booster','softener','projection'].map(role=>`<button class="chip ${APP._studioRole===role?'selected':''}" onclick="APP._studioRole='${role}';APP.renderLayeringPage()">${role}</button>`).join('')}</div><div class="smart-results">${coll.filter(p=>!APP._studioRole||APP._studioRole==='all'||p.layeringRole===APP._studioRole).map(p=>`<div class="smart-row" onclick="APP.toggleLayer('${p.id}')"><div class="mini-bottle" style="${productGradient(p)}"></div><div style="flex:1"><div class="rc-name">${esc(p.displayName)}</div><div class="rc-brand">${esc(productTypeLabel(p.productType))} · ${esc(p.layeringRole)}</div>${noteChips(p.notes,3)}</div><div>${APP.selectedLayers.includes(p.id)?'<span style="color:var(--a);font-weight:700">✓</span>':''}</div></div>`).join('')}</div></div><div class="card">${preview?this.routinePreview(preview,true):`<div class="empty-state"><div class="empty-icon">🪄</div><h3>Start a routine</h3><p>Select at least two products. Scentory sorts them into application order automatically.</p></div>`}</div></div>`;
+  },
+  toggleLayer(id){ if(this.selectedLayers.includes(id)) this.selectedLayers=this.selectedLayers.filter(x=>x!==id); else this.selectedLayers=[...this.selectedLayers,id]; this.renderLayeringPage(); },
+  routinePreview(routine, allowSave=false){
+    const layers=routine.layerIds.map(id=>this.data.collection.find(p=>p.id===id)||productById(id)).filter(Boolean);
+    const warns=routine.warnings||[];
+    return `<div class="combo-card-v9"><div class="combo-cover v9" style="background:linear-gradient(90deg, ${routine.colors[0]}, ${routine.colors[1]})"></div><div class="flex-between"><div><div class="kicker-line">${esc(routine.vibe)} routine</div><h2 style="font-size:1.35rem">${esc(routine.name)}</h2></div>${ring(routine.score,'lg',layers[0]?.family||'amber')}</div><div class="combo-line">${layers.map((p,i)=>`${i?'<span class="combo-arrow">→</span>':''}<span class="combo-node">${PRODUCT_TYPES[p.productType]?.icon||'✦'} ${esc(p.name)}</span>`).join('')}</div>${warns.length?`<div class="tag-stack">${warns.map(w=>`<span class="combo-warn warn-${w.type}">${esc(w.text)}</span>`).join('')}</div>`:''}<div class="tag-stack">${routine.seasons.map(s=>badge(s)).join('')}${routine.occasions.map(o=>badge(o)).join('')}${badge(routine.vibe,'color:var(--a);border-color:rgba(201,148,74,.25)')}</div><div class="metric-grid"><div class="metric"><div class="m-label">Sweetness</div><div class="m-val">${Math.round(avg(layers.map(p=>p.sweetness)))}/10</div></div><div class="metric"><div class="m-label">Freshness</div><div class="m-val">${Math.round(avg(layers.map(p=>p.freshness)))}/10</div></div><div class="metric"><div class="m-label">Projection</div><div class="m-val">${Math.round(avg(layers.map(p=>p.projection)))}/10</div></div><div class="metric"><div class="m-label">Longevity</div><div class="m-val">${Math.round(avg(layers.map(p=>p.longevity)))}/10</div></div></div><div class="info-list" style="margin-top:14px">${routine.guidance.map((g,i)=>`<div class="row"><span>${esc(g)}</span><span>${i<layers.length-1?`${30+i*15}s`:'Finish'}</span></div>`).join('')}</div><div class="product-sub" style="margin-top:12px">${esc(routine.reasoning.join(' '))}</div><div class="product-actions">${allowSave?`<button class="btn btn-p" onclick="APP.promptSaveCurrentStudio()">Save routine</button>`:''}<button class="btn btn-g" onclick="APP.logFromRoutine('${routine.id}')">Journal entry</button><button class="btn btn-g" onclick="APP.setSignatureCombo('${routine.id}')">Make signature</button></div></div>`;
+  },
+  promptSaveCurrentStudio(){ const selected=this.selectedLayers.map(id=>this.data.collection.find(p=>p.id===id)||productById(id)).filter(Boolean); if(selected.length<2){toast('Choose at least two products'); return;} this.pendingCombo=buildRoutine(selected,{name:'Studio routine'}); this.saveRoutineModal(); },
+  promptSaveRoutine(ideaId, fromIdeas=false){ const idea=this.generateInstantIdeas().find(i=>i.id===ideaId); if(!idea) return; this.pendingCombo=idea; this.saveRoutineModal(); },
+  saveRoutineModal(existingId){
+    const combo=existingId?this.data.combos.find(c=>c.id===existingId):this.pendingCombo; if(!combo) return;
+    const existing=!!existingId;
+    this.showModal(`${existing?'Edit':'Save'} routine`, `<div class="form-group"><label>Name</label><input id="combo-name" value="${esc(combo.name)}"></div><div class="form-group"><label>Vibe</label><div id="combo-vibes" class="chip-group">${VIBES.map(v=>`<button class="chip ${combo.vibe===v?'selected':''}" onclick="event.preventDefault();document.getElementById('combo-vibe').value='${v}';document.querySelectorAll('#combo-vibes .chip').forEach(c=>c.classList.remove('selected'));this.classList.add('selected')">${v}</button>`).join('')}</div><input id="combo-vibe" type="hidden" value="${esc(combo.vibe)}"></div><div class="form-group"><label>Occasions</label><div id="combo-occ" class="chip-group">${OCCASIONS.map(o=>`<button class="chip ${(combo.occasions||[]).includes(o)?'selected':''}" data-value="${o}" onclick="event.preventDefault();this.classList.toggle('selected')">${o}</button>`).join('')}</div></div><div class="form-group"><label>Seasons</label><div id="combo-sea" class="chip-group">${SEASONS.map(s=>`<button class="chip ${(combo.seasons||[]).includes(s)?'selected':''}" data-value="${s}" onclick="event.preventDefault();this.classList.toggle('selected')">${s}</button>`).join('')}</div></div>`, `<button class="btn btn-p" style="width:100%" onclick="APP.saveRoutine('${existingId||''}')">${existing?'Save changes':'Save routine'}</button>`);
+  },
+  saveRoutine(existingId=''){ const name=document.getElementById('combo-name').value.trim(); if(!name){toast('Routine needs a name'); return;} const vibe=document.getElementById('combo-vibe').value||'clean'; const occ=[...document.querySelectorAll('#combo-occ .chip.selected')].map(n=>n.dataset.value); const sea=[...document.querySelectorAll('#combo-sea .chip.selected')].map(n=>n.dataset.value); let combo=existingId?this.data.combos.find(c=>c.id===existingId):this.pendingCombo; if(!combo){toast('No routine selected'); return;} combo={...combo,name,vibe,occasions:occ,seasons:sea}; const normalized=buildSavedCombo(combo,this.data.collection); const dupe=this.data.combos.find(c=>c.duplicateKey===normalized.duplicateKey && c.id!==normalized.id); if(dupe && !existingId){ this.showModal('Routine already exists', `<div class="confirm-dialog"><p>A routine with the same layer set already exists as <strong>${esc(dupe.name)}</strong>.</p></div>`, `<div class="btn-row"><button class="btn btn-g" onclick="closeModal()">Cancel</button><button class="btn btn-p" onclick="APP.forceSaveVariant()">Save as variant</button></div>`); this.pendingCombo=normalized; return; }
+    this.commitRoutine(normalized, !!existingId); },
+  forceSaveVariant(){ if(!this.pendingCombo) return; this.pendingCombo.id=uid(); this.pendingCombo.name=this.pendingCombo.name+' Variant'; this.pendingCombo.variantOf=this.data.combos.find(c=>c.duplicateKey===this.pendingCombo.duplicateKey)?.id||null; this.commitRoutine(this.pendingCombo,false); },
+  commitRoutine(combo, update){ this.update(d=>{ if(update){ const idx=d.combos.findIndex(c=>c.id===combo.id); if(idx>-1) d.combos[idx]=combo; } else d.combos.unshift(combo); if(combo.signature) d.user.signatureComboId=combo.id; }); this.pendingCombo=null; this.closeModal(); this.layerTab='saved'; this.renderLayeringPage(); toast(update?'Routine updated':'Routine saved'); },
+  renderSavedCombosPanel(){ const combos=[...this.data.combos].filter(Boolean).sort((a,b)=>(b.favorite===a.favorite?b.createdAt-a.createdAt:(b.favorite?1:0)-(a.favorite?1:0))); if(!combos.length) return `<div class="card empty-state"><div class="empty-icon">🧪</div><h3>No saved routines</h3><p>Save one from the studio or instant ideas.</p></div>`; return `<div class="lux-grid stagger">${combos.map(c=>this.savedComboCard(c)).join('')}</div>`; },
+  savedComboCard(combo){ const layers=combo.layerIds.map(id=>this.data.collection.find(p=>p.id===id)||productById(id)).filter(Boolean); const warns=combo.warnings||[]; return `<div class="combo-card-v9"><div class="combo-cover v9" style="background:linear-gradient(90deg, ${combo.colors[0]}, ${combo.colors[1]})"></div><div class="flex-between"><div><div class="kicker-line">${esc(combo.vibe)}</div><h3 style="font-size:1.2rem">${esc(combo.name)}</h3></div>${ring(combo.score,'md',layers[0]?.family||'amber')}</div><div class="combo-line">${layers.map((p,i)=>`${i?'<span class="combo-arrow">→</span>':''}<span class="combo-node">${PRODUCT_TYPES[p.productType]?.icon||'✦'} ${esc(p.name)}</span>`).join('')}</div>${warns.length?`<div class="tag-stack">${warns.map(w=>`<span class="combo-warn warn-${w.type}">${esc(w.text)}</span>`).join('')}</div>`:''}<div class="tag-stack">${combo.seasons.map(s=>badge(s)).join('')}${combo.occasions.map(o=>badge(o)).join('')}${combo.favorite?'<span class="sig-badge">♥ Favorite</span>':''}${combo.id===this.data.user.signatureComboId?'<span class="sig-badge">✦ Signature</span>':''}</div><div class="product-sub" style="margin-top:10px">${esc(combo.reasoning[0])}</div><div class="product-actions"><button class="btn btn-g btn-s" onclick="APP.openComboDetail('${combo.id}')">Open</button><button class="btn btn-g btn-s" onclick="APP.toggleFavoriteCombo('${combo.id}')">${combo.favorite?'Unfav':'Fav'}</button><button class="btn btn-g btn-s" onclick="APP.duplicateCombo('${combo.id}')">Dup</button><button class="btn btn-g btn-s" onclick="APP.saveRoutineModal('${combo.id}')">Edit</button><button class="btn btn-g btn-s" onclick="APP.setSignatureCombo('${combo.id}')">Sig</button><button class="btn btn-g btn-s delete-btn" onclick="APP.deleteCombo('${combo.id}')">Del</button></div></div>`; },
+  openComboDetail(id){ const combo=this.data.combos.find(c=>c.id===id); if(!combo) return; this.showModal(esc(combo.name), this.routinePreview(combo,false), ''); },
+  toggleFavoriteCombo(id){ this.update(d=>{ const c=d.combos.find(x=>x.id===id); if(c) c.favorite=!c.favorite; }); this.layerTab='saved'; this.renderLayeringPage(); },
+  duplicateCombo(id){ const c=this.data.combos.find(x=>x.id===id); if(!c) return; const cp=buildSavedCombo({...c,id:uid(),name:c.name+' Copy',favorite:false,variantOf:c.id}, this.data.collection); if(!cp){ toast('Could not duplicate'); return; } this.update(d=>d.combos.unshift(cp)); this.layerTab='saved'; this.renderLayeringPage(); toast('Routine duplicated'); },
+  deleteCombo(id){ this.showModal('Delete routine', `<div class="confirm-dialog"><p>Delete this routine from your library?</p></div>`, `<div class="btn-row"><button class="btn btn-g" onclick="closeModal()">Cancel</button><button class="btn btn-p delete-btn" onclick="APP.confirmDeleteCombo('${id}')">Delete</button></div>`); },
+  confirmDeleteCombo(id){ this.update(d=>{ d.combos=d.combos.filter(c=>c.id!==id); if(d.user.signatureComboId===id) d.user.signatureComboId=d.combos[0]?.id||null; }); this.closeModal(); this.renderLayeringPage(); toast('Routine deleted'); },
+  setSignatureCombo(id){ this.update(d=>d.user.signatureComboId=id); toast('Signature combo set'); if(this.currentPage==='profile'||this.currentPage==='home'||this.currentPage==='layering') this.renderPage(this.currentPage); },
+
+  /* === PROFILE V10.1 — Enhanced Intelligence === */
+  renderProfilePage(){
+    const d=this.data, coll=d.collection;
+    const sig=coll.find(p=>p.id===d.user.signatureProductId)||coll[0];
+    const sigCombo=d.combos.find(c=>c.id===d.user.signatureComboId)||d.combos[0];
+    const identity=this.identity();
+    const wardrobe=this.wardrobeSummary();
+    const health=collectionHealthScore(coll);
+    const distro=familyDistribution(coll);
+    const gaps=collectionGaps(coll);
+    const topFams=this.topFamilies();
+
+    document.getElementById('page-profile').innerHTML=`${this.pageHeader('Scent Profile','Identity built from your real wardrobe', `<button class="btn btn-g btn-s" onclick="APP.pickSignatureProduct()">Set signature</button>`)}
+      <div class="grid-2 mb-20">
+        <div class="card">${sig?`<div class="kicker-line">Signature scent</div><h2 style="font-size:1.15rem">${esc(sig.name)}</h2><div class="product-sub">${esc(sig.brand)} · ${esc(productTypeLabel(sig.productType))}</div>${noteChips(sig.notes,4)}<div class="product-actions"><button class="btn btn-g btn-s" onclick="APP.openDetail('${sig.id}')">View</button></div>`:'No signature scent yet.'}</div>
+        <div class="card">${sigCombo?`<div class="kicker-line">Signature routine</div><h2 style="font-size:1.15rem">${esc(sigCombo.name)}</h2><div class="product-sub">${esc(sigCombo.vibe)} · ${sigCombo.occasions.join(', ')}</div><div class="product-actions"><button class="btn btn-g btn-s" onclick="APP.openComboDetail('${sigCombo.id}')">Open</button></div>`:'No signature routine yet.'}</div>
+      </div>
+      <div class="card mb-20">
+        <div class="kicker-line">Wardrobe health score</div>
+        <div class="health-ring-wrap">${ring(health,'lg','amber')}<div class="health-label"><strong>${health>=80?'Excellent':health>=60?'Strong':health>=40?'Developing':'Building'}</strong> — ${health>=80?'Well-rounded collection with strong layering readiness.':health>=60?'Good coverage — fill a few gaps to reach premium status.':health>=40?'Solid foundation — more product types and seasons will help.':'Great start — keep adding diversity.'}</div></div>
+      </div>
+      <div class="card mb-20">
+        <div class="kicker-line">Scent family distribution</div>
+        <h2 style="font-size:1.15rem;margin-bottom:14px">What your wardrobe is made of</h2>
+        ${distro.map(d=>`<div class="bar-row"><div class="bar-label">${FAMILY_EMOJI[d.family]||'✦'} ${d.family}</div><div class="bar-track"><div class="bar-fill" style="width:${d.pct}%;background:${familyColor(d.family)}"></div></div><div class="bar-value">${d.count}</div></div>`).join('')}
+      </div>
+      <div class="identity-grid mb-20">${identity.map(item=>`<div class="identity-card"><div class="kicker-line">${esc(item.label)}</div><h3>${esc(item.value)}</h3><div class="product-sub">${esc(item.sub)}</div></div>`).join('')}</div>
+      <div class="card mb-20"><div class="kicker-line">Wardrobe completeness</div><h2 style="font-size:1.15rem;margin-bottom:12px">${wardrobe.pct}% covered</h2><div class="wardrobe-meter">${Object.entries(wardrobe.slots).map(([k,v])=>`<div class="wardrobe-slot ${v?'filled':''}"><span class="ws-icon">${v?'✓':'·'}</span>${esc(k)}</div>`).join('')}</div></div>
+      ${gaps.length?`<div class="card mb-20"><div class="kicker-line">Coaching · Collection gaps</div><h2 style="font-size:1.15rem;margin-bottom:12px">Where to grow next</h2>${gaps.map(g=>`<div style="display:flex;gap:10px;align-items:start;margin-bottom:12px"><span style="font-size:1.3rem">${g.icon}</span><div><div style="font-weight:600;font-size:.88rem">${esc(g.label)}</div><div class="product-sub">${esc(g.tip)}</div></div></div>`).join('')}</div>`:''}
+      <div class="card"><div class="kicker-line">Top families</div><div class="tag-stack">${topFams.map(([f,n])=>badge(`${f} · ${n}`,'color:'+familyColor(f))).join('')}</div><div class="product-sub" style="margin-top:10px">Your wardrobe leans warm, sweet, layered, and date-night ready, with a smaller but useful clean-weather bench.</div></div>`;
+  },
+  identity(){ const coll=this.data.collection; const byScore=(fn)=>[...coll].sort((a,b)=>fn(b)-fn(a))[0]; return [
+    {label:'Scent personality',value:'Layering Specialist',sub:'You build full routines, not single sprays.'},
+    {label:'Top complimented',value:byScore(p=>p.complimentsScore)?.name||'—',sub:'Highest compliment score in your wardrobe.'},
+    {label:'Best for hot weather',value:[...coll].sort((a,b)=>b.freshness-a.freshness)[0]?.name||'—',sub:'Freshest reach when heat amplifies everything.'},
+    {label:'Best for cold weather',value:[...coll].sort((a,b)=>(b.longevity+b.sweetness)-(a.longevity+a.sweetness))[0]?.name||'—',sub:'Richer profile for cooler air.'},
+    {label:'Most versatile',value:byScore(p=>Object.values(p.occasionScores||{}).reduce((a,b)=>a+b,0))?.name||'—',sub:'Covers the most occasions.'},
+    {label:'Cleanest vibe',value:[...coll].sort((a,b)=>b.freshness-a.freshness)[0]?.name||'—',sub:'Freshness-forward and easy to wear.'},
+    {label:'Sweetest vibe',value:[...coll].sort((a,b)=>b.sweetness-a.sweetness)[0]?.name||'—',sub:'Most gourmand leaning bottle.'},
+    {label:'Date-night MVP',value:[...coll].filter(p=>(p.occasions||[]).includes('date night')).sort((a,b)=>productScore(b)-productScore(a))[0]?.name||'—',sub:'Most likely to leave an impression.'}
+  ]; },
+  topFamilies(){ const counts={}; this.data.collection.forEach(p=>counts[p.family]=(counts[p.family]||0)+1); return Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,5); },
+
+  /* === WISHLIST / STORE V10.1 === */
+  renderWishlistPage(){
+    const saved=this.data.wishlist;
+    const recommended=this.recommendedForCollection(8);
+    const trending=[productById('bleu-de-chanel'),productById('baccarat-540'),productById('sauvage'),productById('ysl-y'),productById('sweet-tooth')].filter(Boolean);
+    const layering=[productById('nest-madagascar-oil'),productById('sweet-tooth'),productById('byredo-gypsy-water'),productById('oud-wood')].filter(Boolean);
+    const topFam=this.topFamilies()[0]?.[0]||'warm';
+    document.getElementById('page-wishlist').innerHTML=`${this.pageHeader('Wishlist / Store', `${saved.length} saved products`, `<div style="display:flex;gap:8px"><button class="btn btn-g btn-s" onclick="APP.openSmartAdd('wishlist')">AI search</button><button class="btn btn-p btn-s" onclick="APP.openSmartAdd('wishlist')">+ Add</button></div>`)}
+    <div class="store-shell">
+      <div class="hero-shell" style="padding:22px"><div class="hero-grid"><div>
+        <div class="hero-kicker">Browse and discover</div>
+        <div class="hero-title" style="font-size:1.9rem">Your fragrance storefront</div>
+        <div class="hero-copy">Browse by fit, price, layering value, and how each pick interacts with what you already own.</div>
+      </div><div class="hero-stats">
+        <div class="hero-stat"><div class="num">${saved.length}</div><div class="lab">Wishlist saves</div></div>
+        <div class="hero-stat"><div class="num">${recommended.length}</div><div class="lab">Curated picks</div></div>
+        <div class="hero-stat"><div class="num">$${Math.min(...recommended.map(p=>p.price),999)}</div><div class="lab">Budget entry</div></div>
+        <div class="hero-stat"><div class="num">${esc(topFam)}</div><div class="lab">Primary taste</div></div>
+      </div></div></div>
+      <div class="store-toolbar">
+        <div class="store-search-input"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg><input value="${esc(this.storeQuery)}" oninput="APP.storeQuery=this.value;APP.renderWishlistPage()" placeholder="Search product, note, vibe, or 'smells like'"></div>
+        <button class="btn btn-g btn-s" onclick="APP.openSmartAdd('wishlist')">Smart search</button>
+        <button class="btn btn-g btn-s" onclick="APP.compareWishlist()">Compare</button>
+      </div>
+      ${this.storeQuery?this.searchResultsBlock():''}
+      ${this.sectionBlock('Featured for you','Matches your warm layered profile', `<div class="store-row">${recommended.map(p=>this.productCard(p,'store')).join('')}</div>`)}
+      ${this.sectionBlock('Trending now','Popular bottles and oils worth knowing', `<div class="store-row">${trending.map(p=>this.productCard(p,'store')).join('')}</div>`)}
+      ${this.sectionBlock('Best for layering','Products that complement what you own', `<div class="store-row">${layering.map(p=>this.productCard(p,'store')).join('')}</div>`)}
+      ${this.sectionBlock('Saved wishlist','Products you marked for later', saved.length?`<div class="store-row">${saved.map(p=>this.productCard(p,'store')).join('')}</div>`:`<div class="card empty-state"><div class="empty-icon">🛍️</div><h3>Nothing saved yet</h3><p>Use Smart Search or tap Wishlist on any product card.</p></div>` )}
+    </div>`;
+  },
+  searchResultsBlock(){ const results=smartSearch(this.storeQuery,8); return this.sectionBlock('Search results','Smart matching', results.length?`<div class="store-row">${results.map(p=>this.productCard(p,'store')).join('')}</div>`:`<div class="card empty-state"><div class="empty-icon">🔎</div><h3>No strong match</h3><p>Try a brand, note, or vibe like "fresh clean daily" or "vanilla date night".</p></div>`); },
+  recommendedForCollection(limit=6){ const ownedIds=new Set(this.data.collection.map(p=>p.id)); return CATALOG.filter(p=>!ownedIds.has(p.id)).map(p=>{ let score=p.popularityScore/2 + p.layeringFriendliness/2; if(['gourmand','amber','woody'].includes(p.family)) score+=14; if(p.productType.includes('oil')||p.productType==='body_mist'||p.productType==='fragrance') score+=8; if(p.price<=80) score+=6; return {...p,_score:score}; }).sort((a,b)=>b._score-a._score).slice(0,limit); },
+  addToCollection(id){ const prod=cloneProduct(productById(id)); if(!prod) return; if(this.data.collection.some(p=>p.id===id)){ toast('Already in collection'); return; } prod.inCollection=true; prod.addedAt=Date.now(); this.update(d=>d.collection.unshift(prod)); if(this.currentPage==='collection') this.renderCollectionPage(); toast('Added to collection'); },
+  addToWishlist(id){ const prod=cloneProduct(productById(id)); if(!prod) return; if(this.data.wishlist.some(p=>p.id===id)){ toast('Already in wishlist'); return; } this.update(d=>d.wishlist.unshift(prod)); if(this.currentPage==='wishlist') this.renderWishlistPage(); toast('Saved to wishlist'); },
+  removeWishlist(id){ this.update(d=>d.wishlist=d.wishlist.filter(p=>p.id!==id)); if(this.currentPage==='wishlist') this.renderWishlistPage(); toast('Removed from wishlist'); },
+  toggleFavoriteProduct(id){ this.update(d=>{ const p=d.collection.find(x=>x.id===id); if(p) p.favorite=!p.favorite; }); if(this.currentPage==='collection'||this.currentPage==='home') this.renderPage(this.currentPage); },
+  pickSignatureProduct(){ const cards=this.data.collection.map(p=>`<div class="smart-row" onclick="APP.setSignatureProduct('${p.id}')"><div class="mini-bottle" style="${productGradient(p)}"></div><div style="flex:1"><div class="rc-name">${esc(p.displayName)}</div><div class="rc-brand">${esc(productTypeLabel(p.productType))} · ${esc(p.family)}</div></div>${p.id===this.data.user.signatureProductId?'<span style="color:var(--a);font-weight:700">✓</span>':''}</div>`).join(''); this.showModal('Set signature scent', `<div class="smart-results">${cards}</div>`); },
+  setSignatureProduct(id){ this.update(d=>d.user.signatureProductId=id); this.closeModal(); this.renderPage(this.currentPage); toast('Signature scent set'); },
+
+  /* === DETAIL MODAL === */
+  openDetail(id, sourceId='', mode=''){ const product=this.data.collection.find(p=>p.id===id) || productById(id); if(!product) return; const pool=[...this.data.collection, ...CATALOG.filter(p=>!this.data.collection.some(c=>c.id===p.id))]; const source=sourceId?(this.data.collection.find(p=>p.id===sourceId)||productById(sourceId)):null; const similar=findSimilar(product,pool,4); const complements=findComplements(product,pool,4); const compStrip=source?this.compareStrip(source,product,mode||'similar'):'';
+    // Why this fits you
+    const fitReasons=this.whyThisFits(product);
+    this.showModal(`${esc(product.name)}`, `<div class="detail-hero fam-${esc(product.family)}"><div class="detail-layout"><div class="detail-bottle-wrap">${bottleArt(product)}<div style="position:absolute;left:14px;top:14px">${familyPill(product)}</div></div><div><div class="kicker-line">${esc(product.brand)}</div><h2 style="font-size:1.9rem;margin-bottom:4px">${esc(product.name)}</h2><div class="product-sub">${esc(productTypeLabel(product.productType))}${product.concentration?` · ${esc(product.concentration)}`:''} · ${esc(product.layeringRole)}</div><div class="tag-stack">${typeBadge(product)}${badge(`$${product.price}`,'color:var(--a)')}${product.id===this.data.user.signatureProductId?'<span class="sig-badge">✦ Signature</span>':''}</div><div style="display:flex;gap:14px;align-items:center;margin:14px 0;flex-wrap:wrap">${ring(productScore(product),'lg',product.family)}${ring(product.longevity*10,'sm',product.family,'longevity')}${ring(product.projection*10,'sm',product.family,'projection')}${ring(product.freshness*10,'sm',product.family,'freshness')}</div>${noteChips(product.notes,6)}<div class="metric-grid"><div class="metric"><div class="m-label">Sweetness</div><div class="m-val">${product.sweetness}/10</div></div><div class="metric"><div class="m-label">Freshness</div><div class="m-val">${product.freshness}/10</div></div><div class="metric"><div class="m-label">Popularity</div><div class="m-val">${product.popularityScore}</div></div><div class="metric"><div class="m-label">Layering</div><div class="m-val">${product.layeringFriendliness}</div></div></div><div class="product-actions"><button class="btn btn-p btn-s" onclick="APP.addToCollection('${product.id}')">Add to collection</button><button class="btn btn-g btn-s" onclick="APP.addToWishlist('${product.id}')">Wishlist</button><button class="btn btn-g btn-s" onclick="APP.setSignatureProduct('${product.id}')">Signature</button></div></div></div></div>${compStrip}${fitReasons?`<div class="intel-card" style="margin-bottom:14px"><div class="intel-label">✦ Why this fits your wardrobe</div><div class="intel-sub">${fitReasons}</div></div>`:''}<div class="card" style="margin-bottom:14px"><div class="kicker-line">When it works best</div><div class="tag-stack">${(product.seasons||[]).map(s=>badge(s)).join('')}${(product.occasions||[]).map(o=>badge(o)).join('')}</div></div><div class="section-head"><div><div class="eyebrow">Similar to this</div><h2>Comparable lanes</h2></div></div><div class="store-row">${similar.map(p=>this.recommendationCard(p,product,'similar')).join('')}</div><div class="section-head"><div><div class="eyebrow">Complements this</div><h2>Layering partners</h2></div></div><div class="store-row">${complements.map(p=>this.recommendationCard(p,product,'complement')).join('')}</div><div class="section-head"><div><div class="eyebrow">Instant routines</div><h2>Built around this product</h2></div></div><div class="store-row">${this.instantCombosFor(product).map(r=>this.instantIdeaCard(r)).join('')}</div>`);
+  },
+  whyThisFits(product){
+    const coll=this.data.collection;
+    const reasons=[];
+    const sameFam=coll.filter(p=>p.family===product.family).length;
+    if(sameFam>=3) reasons.push(`Complements your ${sameFam} existing ${product.family} products.`);
+    const avgSweet=avg(coll.map(p=>p.sweetness));
+    if(Math.abs(product.sweetness-avgSweet)<=2) reasons.push('Sweetness level aligns with your overall wardrobe.');
+    if(product.layeringFriendliness>=85) reasons.push('Highly layering-friendly — will integrate into your existing routines.');
+    const gaps=collectionGaps(coll);
+    if(gaps.some(g=>g.label.toLowerCase().includes('fresh'))&&product.freshness>=7) reasons.push('Fills your fresh scent gap.');
+    if(gaps.some(g=>g.label.toLowerCase().includes('oil'))&&product.productType.includes('oil')) reasons.push('Fills your fragrance oil gap.');
+    return reasons.join(' ');
+  },
+  recommendationCard(p, source, mode){ return `<div class="rec-card" style="min-width:220px" onclick="APP.openDetail('${p.id}','${source.id}','${mode}')"><div style="display:flex;justify-content:space-between;gap:10px;align-items:start"><div><div class="rc-name">${esc(p.name)}</div><div class="rc-brand">${esc(p.brand)} · ${esc(productTypeLabel(p.productType))}</div></div>${ring(p._score,'sm',p.family)}</div><div class="rc-reason" style="margin-top:6px">${esc(compareReason(source,p,mode)[0])}</div><div class="tag-stack">${familyPill(p)}${typeBadge(p)}</div></div>`; },
+  compareStrip(source,target,mode){ const reasons=compareReason(source,target,mode); const score=mode==='complement'?complementScore(source,target):similarityScore(source,target); const deltas=[['Sweetness', target.sweetness-source.sweetness],['Freshness', target.freshness-source.freshness],['Longevity', target.longevity-source.longevity],['Projection', target.projection-source.projection]]; return `<div class="compare-strip"><div class="kicker-line">${mode==='complement'?'Why it complements':'Why it is similar'}</div><h3 style="font-size:1.15rem">${esc(target.name)} vs ${esc(source.name)}</h3><div class="product-sub">Match score ${score}/100 · ${reasons[0]}</div><div class="compare-grid">${deltas.map(([label,d])=>`<div class="compare-cell"><div class="label">${label}</div><div class="delta" style="color:${d>=0?'var(--a)':'var(--t2)'}">${d>0?'+':''}${d}</div></div>`).join('')}</div><div class="tag-stack">${reasons.map(r=>badge(r)).join('')}</div></div>`; },
+  instantCombosFor(product){ const comp=findComplements(product,this.data.collection,3); const results=[]; if(comp[0]) results.push(buildRoutine([comp[0],product],{id:`${product.id}-safe`,name:`Safe: ${product.name}`,vibe:'clean'})); if(comp[0]&&comp[1]) results.push(buildRoutine([comp[0],comp[1],product],{id:`${product.id}-bold`,name:`Bold: ${product.name}`,vibe:'bold'})); const sweet=this.data.collection.find(p=>p.id!==product.id && p.sweetness>=7 && p.applicationOrder<product.applicationOrder); if(sweet) results.push(buildRoutine([sweet,product],{id:`${product.id}-sweet`,name:`Sweet lift for ${product.name}`,vibe:'sweet'})); return results.slice(0,3); },
+
+  /* === SMART ADD === */
+  openSmartAdd(target='collection'){
+    this.showModal('Smart add / AI-style search', `<div class="ai-identified-banner"><strong>Prototype note:</strong> Uses local intelligent matching and guided confirmation.</div><div class="form-group"><label>Search by name, note, vibe, or "smells like"</label><input id="smart-q" placeholder="Try: khamrah, vanilla date night, fresh gym, ysl style"></div><div class="upload-zone mb-12" onclick="document.getElementById('smart-file').click()"><input type="file" id="smart-file" accept="image/*" onchange="APP.handleSmartImage(event,'${target}')"><div style="font-size:2rem;margin-bottom:8px">📸</div><div class="product-sub">Optional photo assist (prototype)</div></div><div id="smart-results" class="smart-results"></div>`, `<button class="btn btn-p" style="width:100%" onclick="APP.runSmartSearch('${target}')">Search</button>`);
+  },
+  runSmartSearch(target='collection'){ const q=document.getElementById('smart-q').value.trim(); const res=smartSearch(q,8); const box=document.getElementById('smart-results'); if(!box) return; if(!res.length){ box.innerHTML='<div class="empty-state"><div class="empty-icon">🔎</div><h3>No strong local match</h3><p>Try the brand, a flanker name, or scent words like vanilla, woody, amber, fresh, clean.</p></div>'; return; } box.innerHTML=res.map(p=>`<div class="smart-row" onclick="APP.smartPick('${p.id}','${target}')"><div class="mini-bottle" style="${productGradient(p)}"></div><div style="flex:1"><div class="rc-name">${esc(p.displayName)}</div><div class="rc-brand">${esc(p.brand)} · ${esc(productTypeLabel(p.productType))} · confidence ${esc(p.confidence)}</div>${noteChips(p.notes,3)}</div><div>${ring(p._score>100?100:p._score,'sm',p.family)}</div></div>`).join(''); },
+  handleSmartImage(e,target){ const f=e.target.files&&e.target.files[0]; if(!f) return; const guess=f.name.replace(/[-_]/g,' ').replace(/\.[^.]+$/,''); document.getElementById('smart-q').value=guess; this.runSmartSearch(target); toast('Used filename to guide matching'); },
+  smartPick(id,target){ if(target==='wishlist') this.addToWishlist(id); else this.addToCollection(id); this.closeModal(); },
+
+  /* === JOURNAL === */
+  renderJournalPage(){ const entries=[...this.data.journal].sort((a,b)=>String(b.date).localeCompare(String(a.date))); document.getElementById('page-journal').innerHTML=`${this.pageHeader('Journal', `${entries.length} entries`, `<button class="btn btn-p btn-s" onclick="APP.openJournalAdd()">+ Log</button>`)}<div class="tab-row mb-16"><button class="tab-btn ${this.journalTab==='feed'?'active':''}" onclick="APP.journalTab='feed';APP.renderJournalPage()">Feed</button><button class="tab-btn ${this.journalTab==='insights'?'active':''}" onclick="APP.journalTab='insights';APP.renderJournalPage()">Insights</button></div>${this.journalTab==='feed'?this.renderJournalFeed(entries):this.renderJournalInsights()}`; },
+  renderJournalFeed(entries){ if(!entries.length) return `<div class="card empty-state"><div class="empty-icon">📓</div><h3>Journal awaits</h3><p>Log how a bottle or routine wore on you.</p></div>`; return entries.map(j=>{ const p=this.data.collection.find(x=>x.id===j.fragranceId)||productById(j.fragranceId); const combo=this.data.combos.find(c=>c.id===j.comboId); return `<div class="card mb-12"><div class="journal-entry"><div class="je-date">${esc(j.date)}</div><div class="je-frag">${esc(combo?combo.name:(p?p.name:'Unknown'))}</div><div class="je-meta"><span>${esc(j.occasion)}</span><span>${esc(j.weather)}</span><span>⏱ ${j.longevity}/10</span><span>💬 ${j.compliments}</span></div>${j.notes?`<div style="font-size:.86rem;color:var(--t2);margin-top:6px">${esc(j.notes)}</div>`:''}<div class="product-actions" style="margin-top:8px"><button class="btn btn-g btn-s delete-btn" onclick="APP.deleteJournal('${j.id}')">Delete</button></div></div></div>` }).join(''); },
+  renderJournalInsights(){ const entries=this.data.journal; if(entries.length<2) return `<div class="card empty-state"><div class="empty-icon">📊</div><h3>Not enough data yet</h3><p>Log a couple more wears to surface patterns.</p></div>`; const most=[...entries].sort((a,b)=>b.compliments-a.compliments)[0]; const longest=[...entries].sort((a,b)=>b.longevity-a.longevity)[0]; const mood=this.data.collection.filter(p=>p.family==='gourmand'||p.family==='amber').length>this.data.collection.length/2?'warm sweet':'balanced'; return `<div class="grid-2"><div class="card"><div class="kicker-line">Most complimented</div><h2 style="font-size:1.1rem">${esc((this.data.collection.find(p=>p.id===most.fragranceId)||{}).name||'Routine')}</h2><div class="product-sub">${most.compliments} compliments</div></div><div class="card"><div class="kicker-line">Longest wear</div><h2 style="font-size:1.1rem">${esc((this.data.collection.find(p=>p.id===longest.fragranceId)||{}).name||'Routine')}</h2><div class="product-sub">${longest.longevity}/10 longevity</div></div><div class="card"><div class="kicker-line">Current mood</div><h2 style="font-size:1.1rem">${esc(mood)}</h2><div class="product-sub">Based on family mix.</div></div><div class="card"><div class="kicker-line">Best use-case</div><h2 style="font-size:1.1rem">Date-night layering</h2><div class="product-sub">Your wardrobe is strongest when you layer warm routines.</div></div></div>`; },
+  openJournalAdd(prefill){ const options=this.data.collection.map(p=>`<option value="${p.id}">${esc(p.displayName)}</option>`).join(''); this.showModal('Log a wear', `<div class="form-row"><div class="form-group"><label>Product</label><select id="j-prod">${options}</select></div><div class="form-group"><label>Date</label><input id="j-date" value="${today()}" type="date"></div></div><div class="form-row"><div class="form-group"><label>Occasion</label><select id="j-occ">${OCCASIONS.map(o=>`<option>${o}</option>`).join('')}</select></div><div class="form-group"><label>Weather</label><input id="j-weather" placeholder="Warm day, cool night"></div></div><div class="form-row"><div class="form-group"><label>Longevity</label><input id="j-lon" type="number" min="1" max="10" value="7"></div><div class="form-group"><label>Compliments</label><input id="j-comp" type="number" min="0" max="20" value="0"></div></div><div class="form-group"><label>Notes</label><textarea id="j-notes" placeholder="What worked? What changed in the dry down?"></textarea></div>`, `<button class="btn btn-p" style="width:100%" onclick="APP.saveJournal()">Save entry</button>`); if(prefill) setTimeout(()=>{const el=document.getElementById('j-prod'); if(el)el.value=prefill;},50); },
+  saveJournal(){ const e={id:uid(),fragranceId:document.getElementById('j-prod').value,comboId:null,date:document.getElementById('j-date').value,occasion:document.getElementById('j-occ').value,weather:document.getElementById('j-weather').value.trim(),longevity:+document.getElementById('j-lon').value||7,compliments:+document.getElementById('j-comp').value||0,notes:document.getElementById('j-notes').value.trim()}; this.update(d=>d.journal.unshift(e)); this.closeModal(); this.renderJournalPage(); toast('Journal entry saved'); },
+  logFromRoutine(id){ const combo=this.data.combos.find(c=>c.id===id) || this.pendingCombo || this.generateInstantIdeas().find(i=>i.id===id); if(!combo){ this.go('journal'); return; } this.showModal('Log from routine', `<div class="product-sub" style="margin-bottom:10px">Log <strong>${esc(combo.name)}</strong></div><div class="form-row"><div class="form-group"><label>Date</label><input id="jr-date" type="date" value="${today()}"></div><div class="form-group"><label>Occasion</label><select id="jr-occ">${OCCASIONS.map(o=>`<option>${o}</option>`).join('')}</select></div></div><div class="form-row"><div class="form-group"><label>Weather</label><input id="jr-weather" placeholder="Warm day"></div><div class="form-group"><label>Longevity</label><input id="jr-lon" type="number" min="1" max="10" value="8"></div></div><div class="form-group"><label>Compliments</label><input id="jr-comp" type="number" min="0" max="20" value="0"></div><div class="form-group"><label>Notes</label><textarea id="jr-notes"></textarea></div>`, `<button class="btn btn-p" style="width:100%" onclick="APP.saveRoutineJournal('${combo.id}')">Save entry</button>`); },
+  saveRoutineJournal(comboId){ const combo=this.data.combos.find(c=>c.id===comboId)||this.pendingCombo||this.generateInstantIdeas().find(i=>i.id===comboId); const lastId=combo.layerIds[combo.layerIds.length-1]; const e={id:uid(),fragranceId:lastId,comboId:combo.id,date:document.getElementById('jr-date').value,occasion:document.getElementById('jr-occ').value,weather:document.getElementById('jr-weather').value.trim(),longevity:+document.getElementById('jr-lon').value||8,compliments:+document.getElementById('jr-comp').value||0,notes:document.getElementById('jr-notes').value.trim()}; this.update(d=>d.journal.unshift(e)); this.closeModal(); toast('Routine logged'); if(this.currentPage==='journal') this.renderJournalPage(); },
+  deleteJournal(id){ this.update(d=>d.journal=d.journal.filter(j=>j.id!==id)); this.renderJournalPage(); toast('Entry deleted'); },
+
+  /* === COMMUNITY === */
+  renderCommunityPage(){ const posts=[...this.data.community].sort((a,b)=>b.timestamp-a.timestamp).filter(p=>this.communityFilter==='all'||p.type===this.communityFilter); document.getElementById('page-community').innerHTML=`${this.pageHeader('Community','Styled, frontend-only content feed', `<button class="btn btn-p btn-s" onclick="APP.openCommunityAdd()">+ Post</button>`)}<div class="tab-row mb-16"><button class="tab-btn ${this.communityFilter==='all'?'active':''}" onclick="APP.communityFilter='all';APP.renderCommunityPage()">All</button><button class="tab-btn ${this.communityFilter==='combo'?'active':''}" onclick="APP.communityFilter='combo';APP.renderCommunityPage()">Combos</button><button class="tab-btn ${this.communityFilter==='review'?'active':''}" onclick="APP.communityFilter='review';APP.renderCommunityPage()">Reviews</button><button class="tab-btn ${this.communityFilter==='recommendation'?'active':''}" onclick="APP.communityFilter='recommendation';APP.renderCommunityPage()">Recs</button></div>${posts.map(p=>this.communityCard(p)).join('')}`; },
+  communityCard(post){ return `<div class="card post-card"><div class="product-meta"><div><div class="post-author">${esc(post.author)} · ${new Date(post.timestamp).toLocaleDateString()}</div><div class="post-title">${esc(post.title)}</div></div><span class="badge">${esc(post.type)}</span></div><div class="post-content">${esc(post.content)}</div>${post.tags?.length?`<div class="tag-stack mb-12">${post.tags.map(t=>badge('#'+t)).join('')}</div>`:''}<div class="post-actions"><button onclick="APP.likePost('${post.id}')">❤️ ${post.likes}</button><button onclick="APP.savePost('${post.id}')">🔖 ${post.saved||0}</button><button onclick="APP.toggleComments('${post.id}')">💬 ${post.comments.length}</button></div><div id="post-comments-${post.id}" style="display:none;margin-top:10px">${post.comments.map(c=>`<div class="comment"><div class="c-author">${esc(c.author)}</div><div class="c-text">${esc(c.text)}</div></div>`).join('')}<div style="display:flex;gap:8px;margin-top:8px"><input id="comment-input-${post.id}" placeholder="Add a comment"><button class="btn btn-g btn-s" onclick="APP.addComment('${post.id}')">Post</button></div></div></div>`; },
+  openCommunityAdd(){ this.showModal('Create post', `<div class="form-group"><label>Type</label><select id="p-type"><option>combo</option><option>review</option><option>recommendation</option></select></div><div class="form-group"><label>Title</label><input id="p-title"></div><div class="form-group"><label>Content</label><textarea id="p-content" style="min-height:110px"></textarea></div><div class="form-group"><label>Tags</label><input id="p-tags" placeholder="vanilla, layering, date night"></div>`, `<button class="btn btn-p" style="width:100%" onclick="APP.saveCommunityPost()">Publish</button>`); },
+  saveCommunityPost(){ const post={id:uid(),author:this.data.user.name||'Anon',type:document.getElementById('p-type').value,title:document.getElementById('p-title').value.trim(),content:document.getElementById('p-content').value.trim(),tags:document.getElementById('p-tags').value.split(',').map(s=>s.trim()).filter(Boolean),likes:0,saved:0,comments:[],timestamp:Date.now()}; if(!post.title||!post.content){toast('Title and content required'); return;} this.update(d=>d.community.unshift(post)); this.closeModal(); this.renderCommunityPage(); toast('Post published'); },
+  likePost(id){ this.update(d=>{ const p=d.community.find(x=>x.id===id); if(p) p.likes++; }); this.renderCommunityPage(); },
+  savePost(id){ this.update(d=>{ const p=d.community.find(x=>x.id===id); if(p) p.saved=(p.saved||0)+1; }); this.renderCommunityPage(); },
+  toggleComments(id){ const el=document.getElementById(`post-comments-${id}`); if(el) el.style.display=el.style.display==='none'?'block':'none'; },
+  addComment(id){ const input=document.getElementById(`comment-input-${id}`); const text=input.value.trim(); if(!text) return; this.update(d=>{ const p=d.community.find(x=>x.id===id); if(p) p.comments.push({author:d.user.name||'Anon',text}); }); this.renderCommunityPage(); },
+
+  /* === EDUCATION V10.1 — Expanded === */
+  renderEducationPage(){ const modules=[
+    {icon:'🧴',title:'Layering order by product type',body:'The correct layering order is: (1) body cream or lotion as the skin anchor, (2) body oil to extend wear, (3) fragrance oil or roll-on to reinforce scent identity, (4) body mist or body spray to soften or sweeten the aura, and (5) final fragrance for projection and identity. This order keeps base notes close to the skin and top notes projecting outward.'},
+    {icon:'🪔',title:'Why oils change everything',body:'Oils slow evaporation and reinforce theme without projecting as aggressively as sprays. They act as scent glue, making your final fragrance last longer and develop more smoothly. Apply to pulse points while skin is warm and slightly damp for maximum effect.'},
+    {icon:'☁️',title:'Mist vs spray vs oil vs EDP vs EDT',body:'Body mists are light (1-3% concentration), best for softening routines. Body sprays sit at 3-5%. Fragrance oils are concentrated but low-projection. EDT (eau de toilette) is 5-15%, good for daytime. EDP (eau de parfum) is 15-20%, the standard for projection and longevity. Parfum/extrait is 20-40%, the most concentrated.'},
+    {icon:'📏',title:'Projection vs longevity explained',body:'Projection is how far your scent reaches from your body — the bubble. Longevity is total wear time. They do not always correlate. An oil might last 10 hours but only project 6 inches. An EDT might project 4 feet but fade in 3 hours. Layering is the cheat code: oils extend longevity while your final spray provides projection.'},
+    {icon:'🧪',title:'Skin chemistry and why scents differ',body:'Your skin pH, hydration level, diet, and even body temperature affect how fragrance develops. Drier skin eats fragrance faster — moisturize first. Oily skin tends to amplify sweetness. Heat makes everything project louder, which is why summer calls for lighter scents and winter invites warmth.'},
+    {icon:'🌡️',title:'Climate and season effects',body:'Heat amplifies projection, so summer calls for lower-projection fresh scents. Cold air suppresses sillage, meaning you can go heavier with amber, oud, and gourmand notes. Spring and fall are the most versatile seasons — layer based on the specific temperature. Humidity also plays a role: moisture carries scent further.'},
+    {icon:'💆',title:'Pulse point strategy',body:'Wrists, neck, behind ears, inner elbows, and behind knees are classic pulse points. Body heat helps scent develop and project. For layered routines, apply base products (oils, lotions) broadly on torso and arms, then apply final fragrance on pulse points. Avoid rubbing wrists together — it breaks the top notes.'},
+    {icon:'🌸',title:'Beginner scent family guide',body:'Fresh: clean, light, daily wear. Citrus: energetic, bright. Woody: mature, earthy. Oriental/amber: warm, rich, complex. Gourmand: sweet, edible notes. Floral: feminine, romantic. Aquatic: ocean-inspired, breezy. Spicy: bold, attention-grabbing. Musky: intimate, skin-close. Green: natural, herbal.'},
+    {icon:'🎯',title:'Date-night vs office vs gym logic',body:'Date night: push sweetness and warmth, layer heavier, lean amber/gourmand. Office: moderate projection, clean or woody, avoid polarizing sweetness. Gym: minimal — one body spray or fresh mist, nothing heavy. Travel: versatile scents that work day-to-night. Casual: your easiest reach, whatever feels natural.'},
+    {icon:'🧴',title:'Body product layering breakdown',body:'Lotions/creams anchor with moisturized skin scent and mild sweetness. Body oils extend wear by 2-4 hours and smooth transitions between layers. Fragrance oils/roll-ons reinforce the core theme at pulse points. Mists add brightness or sweetness as a veil. Final fragrance provides the signature, the projection, the identity that people actually notice.'},
+    {icon:'⚖️',title:'How to avoid over-layering',body:'The golden rule: one anchor, one booster, one softener, one projector. If every layer is screaming, the routine loses shape. Start minimal and add layers only when each one serves a purpose. Test your routine on one arm first. If you can clearly smell four distinct products, it is probably too much. The best combos merge into one seamless aura.'},
+    {icon:'💎',title:'Fragrance concentration guide',body:'Parfum/Extrait: 20-40%, lasts 8-12+ hours. EDP: 15-20%, lasts 6-8 hours. EDT: 5-15%, lasts 3-5 hours. EDC: 2-4%, lasts 1-2 hours. Body mist: 1-3%, lasts 1-3 hours. Body oil: varies, but lasts 4-8 hours close to skin. The higher the concentration, the less you need to apply — 2-3 sprays of an EDP is usually enough.'}
+  ]; document.getElementById('page-education').innerHTML=`${this.pageHeader('Education','Practical fragrance knowledge that helps you wear better')}<div class="lux-grid">${modules.map(m=>`<div class="card edu-card" onclick="this.classList.toggle('open')"><div class="kicker-line">${m.icon} Learning module</div><h3 style="font-size:1.12rem;margin:6px 0 8px">${esc(m.title)}</h3><div class="edu-body"><div class="edu-content">${esc(m.body)}</div></div><div class="product-sub" style="margin-top:4px;font-size:.72rem;color:var(--a)">Tap to ${'{'}expand{'}'}</div></div>`).join('')}</div>`; },
+
+  /* === SETTINGS === */
+  renderSettingsPage(){ document.getElementById('page-settings').innerHTML=`${this.pageHeader('Settings','Customize your Scentory experience')}<div class="card"><div class="settings-section"><div class="settings-section-title">Profile</div><div class="settings-row"><div class="sr-left"><div class="sr-icon">👤</div><div><div class="sr-label">Name</div><div class="sr-desc">${esc(this.data.user.name)}</div></div></div><button class="btn btn-g btn-s" onclick="APP.editName()">Edit</button></div><div class="settings-row"><div class="sr-left"><div class="sr-icon">📝</div><div><div class="sr-label">Bio</div><div class="sr-desc">${esc(this.data.user.bio||'No bio yet')}</div></div></div><button class="btn btn-g btn-s" onclick="APP.editBio()">Edit</button></div></div><div class="settings-section"><div class="settings-section-title">Appearance</div><div class="settings-row"><div class="sr-left"><div class="sr-icon">🌗</div><div><div class="sr-label">Theme</div><div class="sr-desc">Dark / light</div></div></div><div class="toggle ${this.data.settings.theme==='dark'?'on':''}" onclick="APP.toggleTheme(this)"></div></div></div><div class="settings-section"><div class="settings-section-title">Data</div><div class="settings-row"><div class="sr-left"><div class="sr-icon">⬇️</div><div><div class="sr-label">Export data</div><div class="sr-desc">Download your local data</div></div></div><button class="btn btn-g btn-s" onclick="APP.exportData()">Export</button></div><div class="settings-row"><div class="sr-left"><div class="sr-icon">⬆️</div><div><div class="sr-label">Import data</div><div class="sr-desc">Restore from backup</div></div></div><label class="btn btn-g btn-s" style="cursor:pointer">Import<input type="file" accept="application/json" style="display:none" onchange="APP.importData(event)"></label></div><div class="settings-row"><div class="sr-left"><div class="sr-icon">🗑️</div><div><div class="sr-label">Reset prototype</div><div class="sr-desc">Rebuild from seeded wardrobe</div></div></div><button class="btn btn-g btn-s delete-btn" onclick="APP.resetData()">Reset</button></div></div></div>`; },
+  editName(){ this.showModal('Edit name', `<div class="form-group"><input id="set-name" value="${esc(this.data.user.name)}"></div>`, `<button class="btn btn-p" style="width:100%" onclick="APP.saveName()">Save</button>`); },
+  saveName(){ const n=document.getElementById('set-name').value.trim(); if(!n) return; this.update(d=>d.user.name=n); this.closeModal(); this.renderSettingsPage(); toast('Name updated'); },
+  editBio(){ this.showModal('Edit bio', `<div class="form-group"><textarea id="set-bio">${esc(this.data.user.bio||'')}</textarea></div>`, `<button class="btn btn-p" style="width:100%" onclick="APP.saveBio()">Save</button>`); },
+  saveBio(){ this.update(d=>d.user.bio=document.getElementById('set-bio').value.trim()); this.closeModal(); this.renderSettingsPage(); toast('Bio updated'); },
+  toggleTheme(el){ const next=this.data.settings.theme==='dark'?'light':'dark'; this.update(d=>{d.settings.theme=next; d.user.theme=next;}); document.documentElement.setAttribute('data-theme',next); el.classList.toggle('on',next==='dark'); toast(`Theme: ${next}`); },
+  exportData(){ const blob=new Blob([JSON.stringify(this.data,null,2)], {type:'application/json'}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='scentory-v10-backup.json'; a.click(); URL.revokeObjectURL(url); },
+  importData(e){ const f=e.target.files&&e.target.files[0]; if(!f) return; const reader=new FileReader(); reader.onload=ev=>{ try{ const parsed=JSON.parse(ev.target.result); this.data=migrateData(parsed); this.save(); location.reload(); } catch(err){ toast('Invalid backup file'); } }; reader.readAsText(f); },
+  resetData(){ this.showModal('Reset prototype', `<div class="confirm-dialog"><p>Reset everything back to the seeded wardrobe?</p></div>`, `<div class="btn-row"><button class="btn btn-g" onclick="closeModal()">Cancel</button><button class="btn btn-p delete-btn" onclick="APP.confirmReset()">Reset</button></div>`); },
+  confirmReset(){ localStorage.removeItem(STORE_KEY); localStorage.removeItem('scentory_v4'); localStorage.removeItem('scentory_v8'); location.reload(); },
+  compareWishlist(){ const first=this.data.wishlist[0], sig=this.data.collection.find(p=>p.id===this.data.user.signatureProductId); if(!first||!sig){toast('Need a wishlist item and signature scent'); return;} this.openDetail(first.id, sig.id, 'similar'); },
+  showModal(title, body, footer=''){ document.getElementById('modal-root').innerHTML=`<div class="modal-overlay" onclick="if(event.target===this) APP.closeModal()"><div class="modal-content"><div class="modal-header"><h2>${title}</h2><button class="btn-i" onclick="APP.closeModal()">✕</button></div><div class="modal-body">${body}</div>${footer?`<div style="margin-top:16px">${footer}</div>`:''}</div></div>`; },
+  closeModal(){ document.getElementById('modal-root').innerHTML=''; }
+};
+
+/* === ONBOARDING CONTROLLER V10.1 === */
+window.OB={
+  step:0,
+  prefs:['warm'],
+  next(){
+    if(this.step===1){
+      const nameEl=document.getElementById('ob-name');
+      if(nameEl&&nameEl.value.trim()) APP.update(d=>d.user.name=nameEl.value.trim());
+    }
+    this.step++;
+    document.querySelectorAll('.ob-step').forEach(s=>s.classList.remove('active'));
+    const next=document.querySelector(`.ob-step[data-step="${this.step}"]`);
+    if(next) next.classList.add('active');
+  },
+  togglePref(el){
+    el.classList.toggle('selected');
+    const pref=el.dataset.pref;
+    if(this.prefs.includes(pref)) this.prefs=this.prefs.filter(p=>p!==pref);
+    else this.prefs.push(pref);
+  },
+  finish(){
+    APP.update(d=>{d.user.onboarded=true; d.user.scentPrefs=OB.prefs;});
+    document.getElementById('onboarding').style.display='none';
+    document.getElementById('app-layout').style.display='flex';
+    APP.go('home');
+    toast(`Welcome to Scentory, ${APP.data.user.name}!`);
+  },
+  loadDemo(){
+    localStorage.removeItem(STORE_KEY);
+    location.reload();
+  }
+};
+
+APP.init();
+})();
+</script></body></html>
